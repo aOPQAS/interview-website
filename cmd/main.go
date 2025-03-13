@@ -48,9 +48,7 @@ func main() {
 	// }
 
 	log.Info("starting server")
-	s := server.New(&server.Config{
-		ExposeMetrics: false,
-	}, &deps.Deps{
+	s := server.New(&deps.Deps{
 		PG: pg,
 	})
 

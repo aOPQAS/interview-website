@@ -1,33 +1,22 @@
 package server
 
 import (
-	"net/http"
-	"time"
-
 	"github.com/BackendTigr/Backend2/internal/deps"
-	"github.com/BackendTigr/Backend2/pkg/log"
 	"github.com/gofiber/fiber/v2"
 	"github.com/gofiber/fiber/v2/middleware/cors"
 	"github.com/gofiber/fiber/v2/middleware/recover"
-	"github.com/prometheus/client_golang/prometheus/promhttp"
 )
 
 type Server struct {
 	App *fiber.App
 
-	cfg  *Config
 	deps *deps.Deps
 }
 
-type Config struct {
-	ExposeMetrics bool
-}
-
-func New(cfg *Config, deps *deps.Deps) *Server {
+func New(deps *deps.Deps) *Server {
 	s := &Server{
 		App: fiber.New(fiber.Config{}),
 
-		cfg:  cfg,
 		deps: deps,
 	}
 
@@ -41,11 +30,6 @@ func New(cfg *Config, deps *deps.Deps) *Server {
 		},
 	))
 
-	if cfg.ExposeMetrics {
-		log.Info("run metrics exposer...")
-		go runMetricsExposer()
-	}
-
 	// status checks
 	s.App.Get("/healthz", s.healthzHandler)
 
@@ -54,27 +38,6 @@ func New(cfg *Config, deps *deps.Deps) *Server {
 
 func (s *Server) healthzHandler(c *fiber.Ctx) error {
 	return c.SendStatus(fiber.StatusOK)
-}
-
-func runMetricsExposer() {
-	const (
-		timeout = 5 * time.Second
-		addr    = ":2112"
-	)
-
-	go func() {
-		mux := http.NewServeMux()
-		mux.Handle("/metrics", promhttp.Handler())
-
-		srv := &http.Server{
-			Addr:    addr,
-			Handler: http.TimeoutHandler(mux, timeout, "request timeout"),
-		}
-
-		if err := srv.ListenAndServe(); err != nil {
-			log.Fatal("failed to run metrics exposer")
-		}
-	}()
 }
 
 type response struct {
