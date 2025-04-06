@@ -9,3 +9,59 @@ create table if not exists student (
     created_at numeric not null default extract(epoch from now()),
     updated_at numeric not null default extract(epoch from now())
 )
+
+create table if not exists mentor (
+    id uuid,
+    name text not null default 'john',
+    lastname text not null default 'doe',
+    image_url text not null default '',
+
+    occupation text not null default 'backend',
+    company_name text not null default 'yandex',
+    grade text not null default 'senior',
+    experience text not null default '3 years'
+    description text not null default 'talented backend developer',
+
+    
+    skills text[] not null default '{golang, backend}'
+    services text[] not null default '{cv, work}'
+
+    price_for_service int not null default 100
+
+    created_at numeric not null default extract(epoch from now())
+    updated_at numeric not null default extract(epoch from now())
+)
+
+create table if not exists course (
+    id uuid,
+    name text not null default 'golang',
+    description text not null default 'golang course',
+    image_url text not null default '',
+
+    course_price numeric not null default 0
+)
+
+create table if not exists chapter (
+    id uuid,
+    idx text not null default '1',
+    course_id text not null default '1',
+    name text not null default 'concurrency',
+    description text not null default 'all about concurrency'
+)   
+
+create table if not exists theme {
+    id uuid,
+    idx text not null default '1',
+    chapter_id text not null default '1',
+    name text not null default 'name',
+    description text not null default 'description'
+}
+
+create table if not exists question (
+    id uuid,
+    idx text not null default '1',
+    theme_id text not null default '1',
+    name text not null default 'name',
+    description text not null default 'description',
+    answer text not null default 'answer'
+)

@@ -30,7 +30,7 @@ type Mentor struct {
 	Skills   []string `json:"skills" db:"skills"`
 	Services []string `json:"services" db:"services"`
 
-	PriceForService string `json:"price_for_service" db:"price_for_service"`
+	PriceForService int `json:"price_for_service" db:"price_for_service"`
 
 	CreatedAt float64 `json:"created_at" db:"created_at"`
 	UpdatedAt float64 `json:"updated_at" db:"updated_at"`
@@ -42,7 +42,7 @@ type Course struct {
 	Description string `json:"description" db:"description"`
 	ImageURL    string `json:"image_url" db:"image_url"`
 
-	CourseType string `json:"course_type" db:"course_type"`
+	CoursePrice int `json:"course_price" db:"course_price"`
 }
 
 type Chapter struct {
