@@ -19,16 +19,15 @@ create table if not exists mentor (
     occupation text not null default 'backend',
     company_name text not null default 'yandex',
     grade text not null default 'senior',
-    experience text not null default '3 years'
+    experience text not null default '3 years',
     description text not null default 'talented backend developer',
-
     
-    skills text[] not null default '{golang, backend}'
-    services text[] not null default '{cv, work}'
+    skills text[] not null default '{golang, backend}',
+    services text[] not null default '{cv, work}',
 
-    price_for_service int not null default 100
+    price_for_service int not null default 100,
 
-    created_at numeric not null default extract(epoch from now())
+    created_at numeric not null default extract(epoch from now()),
     updated_at numeric not null default extract(epoch from now())
 )
 
@@ -49,13 +48,13 @@ create table if not exists chapter (
     description text not null default 'all about concurrency'
 )   
 
-create table if not exists theme {
+create table if not exists theme (
     id uuid,
     idx text not null default '1',
     chapter_id text not null default '1',
     name text not null default 'name',
     description text not null default 'description'
-}
+)
 
 create table if not exists question (
     id uuid,
@@ -65,3 +64,5 @@ create table if not exists question (
     description text not null default 'description',
     answer text not null default 'answer'
 )
+
+create extension if not exists "uuid-ossp";

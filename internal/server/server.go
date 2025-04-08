@@ -33,6 +33,10 @@ func New(deps *deps.Deps) *Server {
 	// status checks
 	s.App.Get("/healthz", s.healthzHandler)
 
+	api := s.App.Group("/api") // localhost:8080/api
+
+	api.Post("/students", s.GetStudents) // localhost:8080/api/students
+
 	return s
 }
 
