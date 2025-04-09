@@ -32,3 +32,130 @@ func (c *Client) GetStudents(name string, lastname string, level int) ([]models.
 
 	return resp, nil
 }
+
+func (c *Client) GetMentor(name string, lastname string) ([]models.Mentor, error) {
+	m := c.GetSession()
+
+	resp := []models.Mentor{}
+
+	stmt := m.Select("*").From("mentor")
+
+	if len(name) != 0 {
+		stmt = stmt.Where("name = ?", name)
+	}
+
+	if len(lastname) != 0 {
+		stmt = stmt.Where("lastname = ?", lastname)
+	}
+
+	_, err := stmt.Load(&resp)
+	if err != nil {
+		return resp, fmt.Errorf("failed to get mentors: %w", err)
+	}
+
+	return resp, nil
+}
+
+func (c *Client) GetCourse(name string, courseprice int) ([]models.Course, error) {
+	cr := c.GetSession()
+
+	resp := []models.Course{}
+
+	stmt := cr.Select("*").From("course")
+
+	if len(name) != 0 {
+		stmt = stmt.Where("name = ?", name)
+	}
+
+	if courseprice != 0 {
+		stmt = stmt.Where("courseprice = ?", courseprice)
+	}
+
+	_, err := stmt.Load(&resp)
+	if err != nil {
+		return resp, fmt.Errorf("failed to get course: %w", err)
+	}
+
+	return resp, nil
+}
+
+func (c *Client) GetChapter(idx string, courseid string, name string) ([]models.Chapter, error) {
+	ch := c.GetSession()
+
+	resp := []models.Chapter{}
+
+	stmt := ch.Select("*").From("chapter")
+
+	if len(idx) != 0 {
+		stmt = stmt.Where("idx = ?", idx)
+	}
+
+	if len(courseid) != 0 {
+		stmt = stmt.Where("course_id = ?", courseid)
+	}
+
+	if len(name) != 0 {
+		stmt = stmt.Where("name = ?", name)
+	}
+
+	_, err := stmt.Load(&resp)
+	if err != nil {
+		return resp, fmt.Errorf("failed to get chapter: %w", err)
+	}
+
+	return resp, nil
+}
+
+func (c *Client) GetTheme(idx string, chapterid string, name string) ([]models.Theme, error) {
+	t := c.GetSession()
+
+	resp := []models.Theme{}
+
+	stmt := t.Select("*").From("theme")
+
+	if len(idx) != 0 {
+		stmt = stmt.Where("idx = ?", idx)
+	}
+
+	if len(chapterid) != 0 {
+		stmt = stmt.Where("chapter_id = ?", chapterid)
+	}
+
+	if len(name) != 0 {
+		stmt = stmt.Where("name = ?", name)
+	}
+
+	_, err := stmt.Load(&resp)
+	if err != nil {
+		return resp, fmt.Errorf("failed to get theme: %w", err)
+	}
+
+	return resp, nil
+}
+
+func (c *Client) GetQuestion(idx string, themeid string, name string) ([]models.Question, error) {
+	q := c.GetSession()
+
+	resp := []models.Question{}
+
+	stmt := q.Select("*").From("question")
+
+	if len(idx) != 0 {
+		stmt = stmt.Where("idx = ?", idx)
+	}
+
+	if len(themeid) != 0 {
+		stmt = stmt.Where("theme_id = ?", themeid)
+	}
+
+	if len(name) != 0 {
+		stmt = stmt.Where("name = ?", name)
+	}
+
+	_, err := stmt.Load(&resp)
+	if err != nil {
+		return resp, fmt.Errorf("failed to get question: %w", err)
+	}
+
+	return resp, nil
+}
