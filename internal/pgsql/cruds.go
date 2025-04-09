@@ -56,7 +56,7 @@ func (c *Client) GetMentor(name string, lastname string) ([]models.Mentor, error
 	return resp, nil
 }
 
-func (c *Client) GetCourse(name string, courseprice int) ([]models.Course, error) {
+func (c *Client) GetCourse(name string, coursePrice int) ([]models.Course, error) {
 	cr := c.GetSession()
 
 	resp := []models.Course{}
@@ -67,8 +67,8 @@ func (c *Client) GetCourse(name string, courseprice int) ([]models.Course, error
 		stmt = stmt.Where("name = ?", name)
 	}
 
-	if courseprice != 0 {
-		stmt = stmt.Where("courseprice = ?", courseprice)
+	if coursePrice != 0 {
+		stmt = stmt.Where("course_price = ?", coursePrice)
 	}
 
 	_, err := stmt.Load(&resp)
@@ -79,7 +79,7 @@ func (c *Client) GetCourse(name string, courseprice int) ([]models.Course, error
 	return resp, nil
 }
 
-func (c *Client) GetChapter(idx string, courseid string, name string) ([]models.Chapter, error) {
+func (c *Client) GetChapter(idx string, courseID string, name string) ([]models.Chapter, error) {
 	ch := c.GetSession()
 
 	resp := []models.Chapter{}
@@ -90,8 +90,8 @@ func (c *Client) GetChapter(idx string, courseid string, name string) ([]models.
 		stmt = stmt.Where("idx = ?", idx)
 	}
 
-	if len(courseid) != 0 {
-		stmt = stmt.Where("course_id = ?", courseid)
+	if len(courseID) != 0 {
+		stmt = stmt.Where("course_id = ?", courseID)
 	}
 
 	if len(name) != 0 {
