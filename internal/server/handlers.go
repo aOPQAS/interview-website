@@ -66,14 +66,14 @@ func (s *Server) GetCourse(c *fiber.Ctx) error {
 	return c.JSON(resp)
 }
 
-type GetChapterRequest struct {
+type getChapterRequest struct {
 	Idx      string `json:"idx"`
 	CourseID string `json:"course_id"`
 	Name     string `json:"name"`
 }
 
 func (s *Server) GetChapter(c *fiber.Ctx) error {
-	var req GetChapterRequest
+	var req getChapterRequest
 
 	if err := c.BodyParser(&req); err != nil {
 		return s.BadRequest(c, err)
@@ -87,14 +87,14 @@ func (s *Server) GetChapter(c *fiber.Ctx) error {
 	return c.JSON(resp)
 }
 
-type GetThemeRequest struct {
+type getThemeRequest struct {
 	Idx       string `json:"idx"`
 	ChapterID string `json:"chapter_id"`
 	Name      string `json:"name"`
 }
 
 func (s *Server) GetTheme(c *fiber.Ctx) error {
-	var req GetThemeRequest
+	var req getThemeRequest
 
 	if err := c.BodyParser(&req); err != nil {
 		return s.BadRequest(c, err)
@@ -108,14 +108,14 @@ func (s *Server) GetTheme(c *fiber.Ctx) error {
 	return c.JSON(resp)
 }
 
-type GetQuestionRequest struct {
+type getQuestionRequest struct {
 	Idx     string `json:"idx"`
 	ThemeID string `json:"theme_id"`
 	Name    string `json:"name"`
 }
 
 func (s *Server) GetQuestion(c *fiber.Ctx) error {
-	var req GetQuestionRequest
+	var req getQuestionRequest
 
 	if err := c.BodyParser(&req); err != nil {
 		return s.BadRequest(c, err)
