@@ -37,6 +37,8 @@ func New(deps *deps.Deps) *Server {
 
 	api.Post("/students", s.GetStudents) // localhost:8080/api/students
 
+	api.Post("/themes", s.GetTheme)
+
 	return s
 }
 

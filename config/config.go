@@ -5,6 +5,7 @@ func NewConfig() Config {
 		Server:   ServerConfig{},
 		Logger:   LoggerConfig{},
 		Postgres: PostgresConfig{},
+		Telegram: TelegramConfig{},
 	}
 }
 
@@ -12,6 +13,7 @@ type Config struct {
 	Server   ServerConfig
 	Logger   LoggerConfig
 	Postgres PostgresConfig
+	Telegram TelegramConfig
 }
 
 type ServerConfig struct {
@@ -30,4 +32,9 @@ type PostgresConfig struct {
 	Password string `env:"POSTGRES_PASSWORD" envDefault:"postgres"`
 	Port     string `env:"POSTGRES_PORT" envDefault:"5432"`
 	SSLMode  string `env:"POSTGRES_SSL_MODE" envDefault:"disable"`
+}
+
+type TelegramConfig struct {
+	BotToken string `env:"TG_BOT_TOKEN" envDefault:"7802142563:asdasdhasjkldhaskjd"`
+	MyID     string `env:"TG_MY_ID" envDefault:"123124543"`
 }

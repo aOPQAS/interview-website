@@ -65,4 +65,14 @@ create table if not exists question (
     answer text not null default 'answer'
 )
 
+create table if not exists student_activity (
+    id uuid,
+    student_id uuid,
+    activity_type text,
+    experience_increment int,
+    is_lvl_up boolean,
+
+    created_at timestamp default now()
+)
+
 create extension if not exists "uuid-ossp";

@@ -4,6 +4,7 @@ go 1.22.2
 
 require (
 	github.com/caarlos0/env/v8 v8.0.0
+	github.com/go-telegram-bot-api/telegram-bot-api/v5 v5.5.1
 	github.com/gocraft/dbr/v2 v2.7.7
 	github.com/gofiber/fiber/v2 v2.52.6
 	github.com/golang-migrate/migrate/v4 v4.18.2

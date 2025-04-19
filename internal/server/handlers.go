@@ -4,7 +4,7 @@ import (
 	"github.com/gofiber/fiber/v2"
 )
 
-type getStudentRequest struct {
+type getStudentsRequest struct {
 	Name     string `json:"name"`
 	Lastname string `json:"lastname"`
 	Level    int    `json:"level"`
@@ -13,7 +13,7 @@ type getStudentRequest struct {
 // curl -X 'POST' -H "Content-type: application/json"  localhost:8080/api/students -d '{"name":"yarik"}' | jq .
 
 func (s *Server) GetStudents(c *fiber.Ctx) error {
-	var req getStudentRequest
+	var req getStudentsRequest
 
 	if err := c.BodyParser(&req); err != nil {
 		return s.BadRequest(c, err)
@@ -99,6 +99,8 @@ func (s *Server) GetTheme(c *fiber.Ctx) error {
 	if err := c.BodyParser(&req); err != nil {
 		return s.BadRequest(c, err)
 	}
+
+	// s.deps.TG.Notify("функция getTheme была вызвана")
 
 	resp, err := s.deps.PG.GetTheme(req.Idx, req.ChapterID, req.Name)
 	if err != nil {

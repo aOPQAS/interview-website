@@ -2,11 +2,13 @@ package main
 
 import (
 	"os"
+	"strconv"
 
 	"github.com/BackendTigr/Backend2/config"
 	"github.com/BackendTigr/Backend2/internal/deps"
 	"github.com/BackendTigr/Backend2/internal/pgsql"
 	"github.com/BackendTigr/Backend2/internal/server"
+	"github.com/BackendTigr/Backend2/internal/tgnotifier"
 	"github.com/BackendTigr/Backend2/pkg/log"
 	"github.com/caarlos0/env/v8"
 	"github.com/joho/godotenv"
@@ -48,8 +50,18 @@ func main() {
 	// }
 
 	log.Info("starting server")
+
+	// string conversion. Atoi - ascii to integer
+	myID, err := strconv.Atoi(cfg.Telegram.MyID)
+	if err != nil {
+		log.Fatal("failed to convert my ID", zap.Error(err))
+	}
+
+	notifier := tgnotifier.New(cfg.Telegram.BotToken, int64(myID))
+
 	s := server.New(&deps.Deps{
 		PG: pg,
+		TG: notifier,
 	})
 
 	if err := s.App.Listen(":" + cfg.Server.Port); err != nil {
