@@ -6,6 +6,10 @@ create table if not exists student (
     level int not null default 1,
     experience int not null default 0,
 
+    email text not null unique,
+    password text not null,
+    personal_access_token text not null unique,
+
     created_at numeric not null default extract(epoch from now()),
     updated_at numeric not null default extract(epoch from now())
 )

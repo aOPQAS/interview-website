@@ -37,7 +37,15 @@ func New(deps *deps.Deps) *Server {
 
 	api.Post("/students", s.GetStudents) // localhost:8080/api/students
 
-	api.Post("/themes", s.GetTheme)
+	api.Post("/themes", s.GetThemes) // localhost:8080/api/themes
+
+	api.Post("/mentors", s.GetMentors) // localhost:8080/api/mentors
+
+	api.Post("/courses", s.GetCourses) // localhost:8080/api/courses
+
+	api.Post("/chapters", s.GetChapters) // localhost:8080/api/chapters
+
+	api.Post("/questions", s.GetQuestions) // localhost:8080/api/questions
 
 	return s
 }

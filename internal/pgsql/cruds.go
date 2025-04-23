@@ -33,7 +33,7 @@ func (c *Client) GetStudents(name string, lastname string, level int) ([]models.
 	return resp, nil
 }
 
-func (c *Client) GetMentor(name string, lastname string) ([]models.Mentor, error) {
+func (c *Client) GetMentors(name string, lastname string) ([]models.Mentor, error) {
 	m := c.GetSession()
 
 	resp := []models.Mentor{}
@@ -56,7 +56,7 @@ func (c *Client) GetMentor(name string, lastname string) ([]models.Mentor, error
 	return resp, nil
 }
 
-func (c *Client) GetCourse(name string, coursePrice int) ([]models.Course, error) {
+func (c *Client) GetCourses(name string, coursePrice int) ([]models.Course, error) {
 	cr := c.GetSession()
 
 	resp := []models.Course{}
@@ -79,7 +79,7 @@ func (c *Client) GetCourse(name string, coursePrice int) ([]models.Course, error
 	return resp, nil
 }
 
-func (c *Client) GetChapter(idx string, courseID string, name string) ([]models.Chapter, error) {
+func (c *Client) GetChapters(idx string, courseID string, name string) ([]models.Chapter, error) {
 	ch := c.GetSession()
 
 	resp := []models.Chapter{}
@@ -106,7 +106,7 @@ func (c *Client) GetChapter(idx string, courseID string, name string) ([]models.
 	return resp, nil
 }
 
-func (c *Client) GetTheme(idx string, chapterid string, name string) ([]models.Theme, error) {
+func (c *Client) GetThemes(idx string, chapterid string, name string) ([]models.Theme, error) {
 	t := c.GetSession()
 
 	resp := []models.Theme{}
@@ -133,7 +133,7 @@ func (c *Client) GetTheme(idx string, chapterid string, name string) ([]models.T
 	return resp, nil
 }
 
-func (c *Client) GetQuestion(idx string, themeid string, name string) ([]models.Question, error) {
+func (c *Client) GetQuestions(idx string, themeid string, name string) ([]models.Question, error) {
 	q := c.GetSession()
 
 	resp := []models.Question{}

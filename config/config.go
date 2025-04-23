@@ -35,6 +35,6 @@ type PostgresConfig struct {
 }
 
 type TelegramConfig struct {
-	BotToken string `env:"TG_BOT_TOKEN" envDefault:"7802142563:asdasdhasjkldhaskjd"`
-	MyID     string `env:"TG_MY_ID" envDefault:"123124543"`
+	BotToken string `env:"TG_BOT_TOKEN" envDefault:"7613001634:AAHxu4xEbS2QMlImAZGv2aVjWTQTkkwfXn8"`
+	MyID     string `env:"TG_MY_ID" envDefault:"1494574505"`
 }
