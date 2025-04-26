@@ -130,3 +130,18 @@ func (s *Server) GetQuestions(c *fiber.Ctx) error {
 
 	return c.JSON(resp)
 }
+
+type getRequestUser struct {
+	Email    string `json:email`
+	Password string `json:password`
+}
+
+func (s *Server) getRequestUser(c *fiber.Ctx) error {
+	var req getRequestUser
+
+	if err := c.BodyParser(&req); err != nil {
+		return s.BadRequest(c, err)
+	}
+
+	resp, err := s.desp
+}

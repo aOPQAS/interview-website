@@ -47,6 +47,8 @@ func New(deps *deps.Deps) *Server {
 
 	api.Post("/questions", s.GetQuestions) // localhost:8080/api/questions
 
+	api.Post("/registration", s.Registration) // localhost:8080/api/registration
+
 	return s
 }
 
@@ -73,6 +75,5 @@ func (s *Server) BadRequest(c *fiber.Ctx, err error) error {
 }
 
 func (s *Server) Unauthorized(c *fiber.Ctx) error {
-	return c.Status(fiber.StatusUnauthorized).
-		JSON(response{fiber.ErrUnauthorized.Message})
+	return c.Status(fiber.StatusUnauthorized).JSON(response{fiber.ErrUnauthorized.Message})
 }

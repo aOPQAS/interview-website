@@ -2,6 +2,7 @@ package pgsql
 
 import (
 	"fmt"
+	"time"
 
 	"github.com/BackendTigr/Backend2/pkg/models"
 )
@@ -31,6 +32,12 @@ func (c *Client) GetStudents(name string, lastname string, level int) ([]models.
 	}
 
 	return resp, nil
+}
+
+func (c *Client) RegisterUser(email string, password []byte, createdAt, updatedAt time.Time) error {
+	session := c.GetSession()
+	_, err := session.Exec(`INSERT INTO users (email, password, created_at, updated_at) VALUES (?, ?, ?, ?)`, email, password, createdAt, updatedAt)
+	return err
 }
 
 func (c *Client) GetMentors(name string, lastname string) ([]models.Mentor, error) {
@@ -158,4 +165,14 @@ func (c *Client) GetQuestions(idx string, themeid string, name string) ([]models
 	}
 
 	return resp, nil
+}
+
+type getStudent struct {
+	Email    string `json:email`
+	Password string `json:password`
+}
+
+func (c *Client) getStudent(email string, password string) {
+	session := c.GetSession()
+	resp, err := session.Exec(``)
 }

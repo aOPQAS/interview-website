@@ -1,30 +1,40 @@
 package server
 
 import (
-	"database/sql"
 	"net/http"
+	"time"
 
 	"github.com/gofiber/fiber/v2"
 	"golang.org/x/crypto/bcrypt"
 )
 
-func registration(c *fiber.Ctx, db *sql.DB) error {
-	email := "charoyanlox@gmail.com"
-	password := "123123"
+type registrationRequest struct {
+	Email    string `json:"email"`
+	Password string `json:"password"`
+}
 
-	hashedPassword, err := bcrypt.GenerateFromPassword([]byte(password), bcrypt.DefaultCost)
-	if err != nil {
-		return newErrorResponse(c, http.StatusBadRequest, err.Error())
+func (s *Server) Registration(c *fiber.Ctx) error {
+	var req registrationRequest
+
+	// Парсим тело запроса
+	if err := c.BodyParser(&req); err != nil {
+		return s.BadRequest(c, err)
 	}
 
-	query := `INSERT INTO users (email, password) VALUES ($1, $2)`
-
-	_, err = db.Exec(query, email, hashedPassword)
+	// Хешируем пароль
+	hashedPassword, err := bcrypt.GenerateFromPassword([]byte(req.Password), bcrypt.DefaultCost)
 	if err != nil {
-		return newErrorResponse(c, http.StatusInternalServerError, err.Error())
+		return c.Status(fiber.StatusUnauthorized).JSON(response{fiber.ErrUnauthorized.Message})
 	}
 
+	// Регистрация пользователя через клиент
+	err = s.deps.PG.RegisterUser(req.Email, hashedPassword, time.Now(), time.Now())
+	if err != nil {
+		return s.InternalServerError(c, err)
+	}
+
+	// Успешный ответ
 	return c.Status(http.StatusCreated).JSON(fiber.Map{
-		"message": "пользователь успешно зарегистрирован",
+		"message": "user registered successfully",
 	})
 }
