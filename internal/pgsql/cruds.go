@@ -167,12 +167,25 @@ func (c *Client) GetQuestions(idx string, themeid string, name string) ([]models
 	return resp, nil
 }
 
-type getStudent struct {
-	Email    string `json:email`
-	Password string `json:password`
-}
-
-func (c *Client) getStudent(email string, password string) {
+func (c *Client) GetStudentByEmailAndPassword(email string, password string) ([]models.Student, error) {
 	session := c.GetSession()
-	resp, err := session.Exec(``)
+
+	resp := []models.Student{}
+
+	stmt := session.Select("*").From("student")
+
+	if len(email) != 0 {
+		stmt = stmt.Where("email = ?", email)
+	}
+
+	if len(password) != 0 {
+		stmt = stmt.Where("password = ?", password)
+	}
+
+	_, err := stmt.Load(&resp)
+	if err != nil {
+		return resp, fmt.Errorf("failed to get students: %w", err)
+	}
+
+	return resp, nil
 }
