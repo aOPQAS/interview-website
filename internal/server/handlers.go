@@ -27,6 +27,72 @@ func (s *Server) GetStudents(c *fiber.Ctx) error {
 	return c.JSON(resp)
 }
 
+type createStudentRequest struct {
+	Name     string `json:"name" db:"name"`
+	Lastname string `json:"lastname" db:"lastname"`
+}
+
+func (s *Server) CreateStudent(c *fiber.Ctx) error {
+	var req createStudentRequest
+
+	if err := c.BodyParser(&req); err != nil {
+		return s.BadRequest(c, err)
+	}
+
+	id, err := s.deps.PG.CreateStudent(req.Name, req.Lastname)
+	if err != nil {
+		return s.InternalServerError(c, err)
+	}
+
+	return c.JSON(id)
+}
+
+type updateStudentRequest struct {
+	ID       string `json:"id" db:"id"` // UUID
+	Name     string `json:"name" db:"name"`
+	Lastname string `json:"lastname" db:"lastname"`
+
+	Level      int `json:"level" db:"level"`
+	Experience int `json:"experience" db:"experience"`
+
+	IsSubscribed   bool    `json:"is_subscribed" db:"is_subscribed"`
+	SubscribedTime float64 `json:"subscribed_time" db:"subscribed_time"`
+}
+
+func (s *Server) UpdateStudent(c *fiber.Ctx) error {
+	var req updateStudentRequest
+
+	if err := c.BodyParser(&req); err != nil {
+		return s.BadRequest(c, err)
+	}
+
+	err := s.deps.PG.UpdateStudent(updateStudentRequestToStudentDomain(req))
+	if err != nil {
+		return s.InternalServerError(c, err)
+	}
+
+	return s.ResponseOK(c)
+}
+
+type deleteStudentRequest struct {
+	ID string `json:"id"`
+}
+
+func (s *Server) DeleteStudent(c *fiber.Ctx) error {
+	var req deleteStudentRequest
+
+	if err := c.BodyParser(&req); err != nil {
+		return s.BadRequest(c, err)
+	}
+
+	err := s.deps.PG.DeleteStudent(req.ID)
+	if err != nil {
+		return s.InternalServerError(c, err)
+	}
+
+	return s.ResponseOK(c)
+}
+
 type getMentorRequest struct {
 	Name     string `json:"name"`
 	Lastname string `json:"lastname"`

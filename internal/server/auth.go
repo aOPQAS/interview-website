@@ -1,8 +1,6 @@
 package server
 
 import (
-	"net/http"
-
 	"github.com/gofiber/fiber/v2"
 )
 
@@ -22,23 +20,21 @@ func (s *Server) Authenticate(c *fiber.Ctx) error {
 	}
 
 	// проверяем формат данных
-	var input user
-	if err := c.BodyParser(&input); err != nil {
-		return newErrorResponse(c, http.StatusBadRequest, err.Error())
-	}
+	// var input user
+	// if err := c.BodyParser(&input); err != nil {
+	// 	return newErrorResponse(c, http.StatusBadRequest, err.Error())
+	// }
 
 	// TODO:
 
 	// 2. Получаем пользователя из базы по email
 	// (и его захешированный пароль)
-	
-	
 
 	// 3. Сравниваем введённый пароль с хешем
-	code...
+	// code...
 
 	// 4. Генерируем access и refresh токены
-	code...
+	// code...
 }
 
 // обновление access токена

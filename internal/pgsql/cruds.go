@@ -5,6 +5,7 @@ import (
 	"time"
 
 	"github.com/BackendTigr/Backend2/pkg/models"
+	"github.com/google/uuid"
 )
 
 func (c *Client) GetStudents(name string, lastname string, level int) ([]models.Student, error) {
@@ -32,6 +33,60 @@ func (c *Client) GetStudents(name string, lastname string, level int) ([]models.
 	}
 
 	return resp, nil
+}
+
+func (c *Client) CreateStudent(name, lastname string) (string, error) {
+	s := c.GetSession()
+
+	createdID := uuid.New().String()
+
+	stmt := s.InsertInto("student").Columns(
+		"id",
+		"name",
+		"lastname",
+	).Values(
+		createdID,
+		name,
+		lastname,
+	)
+
+	if _, err := stmt.Exec(); err != nil {
+		return "", fmt.Errorf("failed to CreateStudent: %w", err)
+	}
+
+	return createdID, nil
+}
+
+func (c *Client) UpdateStudent(req models.Student) error {
+	s := c.GetSession()
+
+	stmt := s.Update("student").SetMap(map[string]interface{}{
+		"name":            req.Name,
+		"lastname":        req.Lastname,
+		"level":           req.Level,
+		"experience":      req.Experience,
+		"is_subscribed":   req.IsSubscribed,
+		"subscribed_time": req.SubscribedTime,
+		"updated_at":      req.UpdatedAt,
+	}).Where("id = ?", req.ID)
+
+	if _, err := stmt.Exec(); err != nil {
+		return fmt.Errorf("failed to UpdateStudent: %w", err)
+	}
+
+	return nil
+}
+
+func (c *Client) DeleteStudent(id string) error {
+	s := c.GetSession()
+
+	stmt := s.DeleteFrom("student").Where("id = ?", id)
+
+	if _, err := stmt.Exec(); err != nil {
+		return fmt.Errorf("failed to DeleteStudent: %w", err)
+	}
+
+	return nil
 }
 
 func (c *Client) RegisterUser(email string, password []byte, createdAt, updatedAt time.Time) error {

@@ -36,6 +36,9 @@ func New(deps *deps.Deps) *Server {
 	api := s.App.Group("/api") // localhost:8080/api
 
 	api.Post("/students", s.GetStudents) // localhost:8080/api/students
+	api.Post("/students/create", s.CreateStudent)
+	api.Post("/students/update", s.UpdateStudent)
+	api.Post("/students/delete", s.DeleteStudent)
 
 	api.Post("/themes", s.GetThemes) // localhost:8080/api/themes
 
