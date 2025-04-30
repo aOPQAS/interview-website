@@ -13,6 +13,8 @@ type Student struct {
 
 	CreatedAt float64 `json:"created_at" db:"created_at"`
 	UpdatedAt float64 `json:"updated_at" db:"updated_at"`
+
+	Password string `json:"password" db:"password"`
 }
 
 type Mentor struct {

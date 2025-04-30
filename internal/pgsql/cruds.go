@@ -244,3 +244,20 @@ func (c *Client) GetStudentByEmailAndPassword(email string, password string) ([]
 
 	return resp, nil
 }
+
+// получаем пользователя по email
+// передаем эту функция в аутентификацию чтобы получить пользователя
+func (c *Client) GetStudentByEmail(email string) (*models.Student, error) {
+	session := c.GetSession()
+
+	var student models.Student
+
+	stmt := session.Select("*").From("student").Where("email = ?", email)
+
+	_, err := stmt.Load(&student)
+	if err != nil {
+		return nil, fmt.Errorf("failed to get students: %w", err)
+	}
+
+	return &student, nil
+}
