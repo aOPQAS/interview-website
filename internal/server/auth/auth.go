@@ -3,7 +3,7 @@ package server
 import (
 	"net/http"
 
-	"github.com/BackendTigr/Backend2/internal/deps"
+	"github.com/BackendTigr/Backend2/internal/server"
 	"github.com/gofiber/fiber/v2"
 	"github.com/golang-jwt/jwt/v5"
 	"golang.org/x/crypto/bcrypt"
@@ -17,14 +17,8 @@ import (
 
 // OAuth2 -> vk-trash, gmail, github
 
-type Server struct {
-	App *fiber.App
-
-	deps *deps.Deps
-}
-
 // login and get JWT (access and refresh tokens)
-func (s *Server) Authenticate(c *fiber.Ctx) error {
+func Authenticate(s *server.Server, c *fiber.Ctx) error {
 	type user struct {
 		Email    string `json:"email"`
 		Password string `json:"password"`
@@ -40,7 +34,7 @@ func (s *Server) Authenticate(c *fiber.Ctx) error {
 
 	// 2. Get the user from the database by email
 	// (and his hashed password)
-	student, err := s.deps.PG.GetStudentByEmail(input.Email)
+	student, err := s.Deps.PG.GetStudentByEmail(input.Email)
 	if err != nil || student == nil {
 		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
 			"error": fiber.ErrUnauthorized.Message,
@@ -81,7 +75,7 @@ func (s *Server) Authenticate(c *fiber.Ctx) error {
 // обновление access и refresh токена
 // обновляем access токен через refresh токен
 // если refresh токен истек то мы просим пользователя залогиниться заново
-func (s *Server) RefreshAndAccess(c *fiber.Ctx) error {
+func RefreshAndAccess(s *server.Server, c *fiber.Ctx) error {
 	type request struct {
 		RefreshToken string `json:"refresh_token"`
 	}
@@ -125,7 +119,7 @@ func (s *Server) RefreshAndAccess(c *fiber.Ctx) error {
 }
 
 // protected endpoint, accessible only with a valid access token
-func (s *Server) TestHandler(c *fiber.Ctx) error {
+func TestHandler(s *server.Server, c *fiber.Ctx) error {
 	return c.JSON(fiber.Map{
 		"message": "You have access to the protected route",
 	})

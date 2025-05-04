@@ -10,14 +10,14 @@ import (
 type Server struct {
 	App *fiber.App
 
-	deps *deps.Deps
+	Deps *deps.Deps
 }
 
 func New(deps *deps.Deps) *Server {
 	s := &Server{
 		App: fiber.New(fiber.Config{}),
 
-		deps: deps,
+		Deps: deps,
 	}
 
 	s.App.Use(cors.New())

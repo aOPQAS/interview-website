@@ -1,6 +1,7 @@
-package server
+package handler
 
 import (
+	"github.com/BackendTigr/Backend2/internal/server"
 	"github.com/gofiber/fiber/v2"
 )
 
@@ -12,14 +13,14 @@ type getStudentsRequest struct {
 
 // curl -X 'POST' -H "Content-type: application/json"  localhost:8080/api/students -d '{"name":"yarik"}' | jq .
 
-func (s *Server) GetStudents(c *fiber.Ctx) error {
+func GetStudents(s *server.Server, c *fiber.Ctx) error {
 	var req getStudentsRequest
 
 	if err := c.BodyParser(&req); err != nil {
 		return s.BadRequest(c, err)
 	}
 
-	resp, err := s.deps.PG.GetStudents(req.Name, req.Lastname, req.Level)
+	resp, err := s.Deps.PG.GetStudents(req.Name, req.Lastname, req.Level)
 	if err != nil {
 		return s.InternalServerError(c, err)
 	}
@@ -32,14 +33,14 @@ type createStudentRequest struct {
 	Lastname string `json:"lastname" db:"lastname"`
 }
 
-func (s *Server) CreateStudent(c *fiber.Ctx) error {
+func CreateStudent(s *server.Server, c *fiber.Ctx) error {
 	var req createStudentRequest
 
 	if err := c.BodyParser(&req); err != nil {
 		return s.BadRequest(c, err)
 	}
 
-	id, err := s.deps.PG.CreateStudent(req.Name, req.Lastname)
+	id, err := s.Deps.PG.CreateStudent(req.Name, req.Lastname)
 	if err != nil {
 		return s.InternalServerError(c, err)
 	}
@@ -47,8 +48,8 @@ func (s *Server) CreateStudent(c *fiber.Ctx) error {
 	return c.JSON(id)
 }
 
-type updateStudentRequest struct {
-	ID       string `json:"id" db:"id"` // UUID
+type UpdateStudentRequest struct {
+	ID       string `json:"id" db:"id"`
 	Name     string `json:"name" db:"name"`
 	Lastname string `json:"lastname" db:"lastname"`
 
@@ -59,14 +60,14 @@ type updateStudentRequest struct {
 	SubscribedTime float64 `json:"subscribed_time" db:"subscribed_time"`
 }
 
-func (s *Server) UpdateStudent(c *fiber.Ctx) error {
-	var req updateStudentRequest
+func UpdateStudent(s *server.Server, c *fiber.Ctx) error {
+	var req UpdateStudentRequest
 
 	if err := c.BodyParser(&req); err != nil {
 		return s.BadRequest(c, err)
 	}
 
-	err := s.deps.PG.UpdateStudent(updateStudentRequestToStudentDomain(req))
+	err := s.Deps.PG.UpdateStudent(updateStudentRequestToStudentDomain(req))
 	if err != nil {
 		return s.InternalServerError(c, err)
 	}
@@ -78,14 +79,14 @@ type deleteStudentRequest struct {
 	ID string `json:"id"`
 }
 
-func (s *Server) DeleteStudent(c *fiber.Ctx) error {
+func DeleteStudent(s *server.Server, c *fiber.Ctx) error {
 	var req deleteStudentRequest
 
 	if err := c.BodyParser(&req); err != nil {
 		return s.BadRequest(c, err)
 	}
 
-	err := s.deps.PG.DeleteStudent(req.ID)
+	err := s.Deps.PG.DeleteStudent(req.ID)
 	if err != nil {
 		return s.InternalServerError(c, err)
 	}
@@ -98,14 +99,14 @@ type getMentorRequest struct {
 	Lastname string `json:"lastname"`
 }
 
-func (s *Server) GetMentors(c *fiber.Ctx) error {
+func GetMentors(s *server.Server, c *fiber.Ctx) error {
 	var req getMentorRequest
 
 	if err := c.BodyParser(&req); err != nil {
 		return s.BadRequest(c, err)
 	}
 
-	resp, err := s.deps.PG.GetMentors(req.Name, req.Lastname)
+	resp, err := s.Deps.PG.GetMentors(req.Name, req.Lastname)
 	if err != nil {
 		return s.InternalServerError(c, err)
 	}
@@ -117,14 +118,14 @@ type getCourseRequest struct {
 	CoursePrice int    `json:"course_price"`
 }
 
-func (s *Server) GetCourses(c *fiber.Ctx) error {
+func GetCourses(s *server.Server, c *fiber.Ctx) error {
 	var req getCourseRequest
 
 	if err := c.BodyParser(&req); err != nil {
 		return s.BadRequest(c, err)
 	}
 
-	resp, err := s.deps.PG.GetCourses(req.Name, req.CoursePrice)
+	resp, err := s.Deps.PG.GetCourses(req.Name, req.CoursePrice)
 	if err != nil {
 		return s.InternalServerError(c, err)
 	}
@@ -138,14 +139,14 @@ type getChapterRequest struct {
 	Name     string `json:"name"`
 }
 
-func (s *Server) GetChapters(c *fiber.Ctx) error {
+func GetChapters(s *server.Server, c *fiber.Ctx) error {
 	var req getChapterRequest
 
 	if err := c.BodyParser(&req); err != nil {
 		return s.BadRequest(c, err)
 	}
 
-	resp, err := s.deps.PG.GetChapters(req.Idx, req.CourseID, req.Name)
+	resp, err := s.Deps.PG.GetChapters(req.Idx, req.CourseID, req.Name)
 	if err != nil {
 		return s.InternalServerError(c, err)
 	}
@@ -159,7 +160,7 @@ type getThemeRequest struct {
 	Name      string `json:"name"`
 }
 
-func (s *Server) GetThemes(c *fiber.Ctx) error {
+func GetThemes(s *server.Server, c *fiber.Ctx) error {
 	var req getThemeRequest
 
 	if err := c.BodyParser(&req); err != nil {
@@ -168,7 +169,7 @@ func (s *Server) GetThemes(c *fiber.Ctx) error {
 
 	// s.deps.TG.Notify("функция getTheme была вызвана")
 
-	resp, err := s.deps.PG.GetThemes(req.Idx, req.ChapterID, req.Name)
+	resp, err := s.Deps.PG.GetThemes(req.Idx, req.ChapterID, req.Name)
 	if err != nil {
 		return s.InternalServerError(c, err)
 	}
@@ -182,14 +183,14 @@ type getQuestionRequest struct {
 	Name    string `json:"name"`
 }
 
-func (s *Server) GetQuestions(c *fiber.Ctx) error {
+func GetQuestions(s *server.Server, c *fiber.Ctx) error {
 	var req getQuestionRequest
 
 	if err := c.BodyParser(&req); err != nil {
 		return s.BadRequest(c, err)
 	}
 
-	resp, err := s.deps.PG.GetQuestions(req.Idx, req.ThemeID, req.Name)
+	resp, err := s.Deps.PG.GetQuestions(req.Idx, req.ThemeID, req.Name)
 	if err != nil {
 		return s.InternalServerError(c, err)
 	}
@@ -202,14 +203,14 @@ type getRequestUser struct {
 	Password string `json:"password"`
 }
 
-func (s *Server) GetRequestUser(c *fiber.Ctx) error {
+func GetRequestUser(s *server.Server, c *fiber.Ctx) error {
 	var req getRequestUser
 
 	if err := c.BodyParser(&req); err != nil {
 		return s.BadRequest(c, err)
 	}
 
-	resp, err := s.deps.PG.GetStudentByEmailAndPassword(req.Email, req.Password)
+	resp, err := s.Deps.PG.GetStudentByEmailAndPassword(req.Email, req.Password)
 	if err != nil {
 		return s.InternalServerError(c, err)
 	}

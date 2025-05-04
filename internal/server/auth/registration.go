@@ -4,6 +4,7 @@ import (
 	"net/http"
 	"time"
 
+	"github.com/BackendTigr/Backend2/internal/server"
 	"github.com/gofiber/fiber/v2"
 	"golang.org/x/crypto/bcrypt"
 )
@@ -13,7 +14,7 @@ type registrationRequest struct {
 	Password string `json:"password"`
 }
 
-func (s *Server) Registration(c *fiber.Ctx) error {
+func Registration(s *server.Server, c *fiber.Ctx) error {
 	var req registrationRequest
 
 	if err := c.BodyParser(&req); err != nil {
@@ -22,10 +23,10 @@ func (s *Server) Registration(c *fiber.Ctx) error {
 
 	hashedPassword, err := bcrypt.GenerateFromPassword([]byte(req.Password), bcrypt.DefaultCost)
 	if err != nil {
-		return c.Status(fiber.StatusUnauthorized).JSON(response{fiber.ErrUnauthorized.Message})
+		return s.BadRequest(c, err)
 	}
 
-	err = s.deps.PG.RegisterUser(req.Email, hashedPassword, time.Now(), time.Now())
+	err = s.Deps.PG.RegisterUser(req.Email, hashedPassword, time.Now(), time.Now())
 	if err != nil {
 		return s.InternalServerError(c, err)
 	}
