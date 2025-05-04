@@ -1,7 +1,11 @@
 package server
 
 import (
+	"net/http"
+
+	"github.com/BackendTigr/Backend2/internal/deps"
 	"github.com/gofiber/fiber/v2"
+	"github.com/golang-jwt/jwt/v5"
 	"golang.org/x/crypto/bcrypt"
 )
 
@@ -13,6 +17,12 @@ import (
 
 // OAuth2 -> vk-trash, gmail, github
 
+type Server struct {
+	App *fiber.App
+
+	deps *deps.Deps
+}
+
 // login and get JWT (access and refresh tokens)
 func (s *Server) Authenticate(c *fiber.Ctx) error {
 	type user struct {
@@ -20,24 +30,6 @@ func (s *Server) Authenticate(c *fiber.Ctx) error {
 		Password string `json:"password"`
 	}
 
-<<<<<<< HEAD
-	// проверяем формат данных
-	// var input user
-	// if err := c.BodyParser(&input); err != nil {
-	// 	return newErrorResponse(c, http.StatusBadRequest, err.Error())
-	// }
-
-	// TODO:
-
-	// 2. Получаем пользователя из базы по email
-	// (и его захешированный пароль)
-
-	// 3. Сравниваем введённый пароль с хешем
-	// code...
-
-	// 4. Генерируем access и refresh токены
-	// code...
-=======
 	// check the data format
 	var input user
 	if err := c.BodyParser(&input); err != nil {
@@ -45,8 +37,6 @@ func (s *Server) Authenticate(c *fiber.Ctx) error {
 			"error": fiber.ErrUnauthorized.Message,
 		})
 	}
-
-	// TODO:
 
 	// 2. Get the user from the database by email
 	// (and his hashed password)
@@ -86,15 +76,57 @@ func (s *Server) Authenticate(c *fiber.Ctx) error {
 		"access_token":  accessToken,
 		"refresh_token": refreshToken,
 	})
->>>>>>> 3ee7e49 (added: functions for generating tokens, authorization function)
 }
 
 // обновление access и refresh токена
+// обновляем access токен через refresh токен
+// если refresh токен истек то мы просим пользователя залогиниться заново
 func (s *Server) RefreshAndAccess(c *fiber.Ctx) error {
-	return nil
+	type request struct {
+		RefreshToken string `json:"refresh_token"`
+	}
+
+	var input request
+	if err := c.BodyParser(&input); err != nil || input.RefreshToken == "" {
+		return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
+			"error": "Refresh token is required",
+		})
+	}
+
+	token, err := jwt.ParseWithClaims(input.RefreshToken, &jwt.RegisteredClaims{}, func(token *jwt.Token) (interface{}, error) {
+		return []byte(signingRefreshKey), nil
+	})
+	if err != nil || !token.Valid {
+		return c.Status(fiber.StatusUnauthorized).JSON(fiber.Map{
+			"error": "Invalid or expired refresh token",
+		})
+	}
+
+	claims, ok := token.Claims.(*jwt.RegisteredClaims)
+	if !ok {
+		return c.Status(fiber.StatusUnauthorized).JSON(fiber.Map{
+			"error": "Error parsing refresh token",
+		})
+	}
+
+	newAccessToken, err := generateAccessToken(claims.Subject)
+	if err != nil {
+		return c.Status(fiber.StatusUnauthorized).JSON(fiber.Map{
+			"error": "Failed to generate access token",
+		})
+	}
+
+	// returning only access token because:
+	// Refresh lives for a long time and does not need to be updated on every request
+	// sending refresh_token to the client increases the risk of leakage (XSS attack)
+	return c.JSON(fiber.Map{
+		"access_token": newAccessToken,
+	})
 }
 
-// защищённый эндпоинт, доступный только при валидном access токен
+// protected endpoint, accessible only with a valid access token
 func (s *Server) TestHandler(c *fiber.Ctx) error {
-	return nil
+	return c.JSON(fiber.Map{
+		"message": "You have access to the protected route",
+	})
 }

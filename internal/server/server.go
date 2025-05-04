@@ -33,6 +33,8 @@ func New(deps *deps.Deps) *Server {
 	// status checks
 	s.App.Get("/healthz", s.healthzHandler)
 
+	s.App.Use("/protected", s.fiberAuthMiddleware)
+
 	api := s.App.Group("/api") // localhost:8080/api
 
 	api.Post("/students", s.GetStudents) // localhost:8080/api/students
@@ -51,6 +53,8 @@ func New(deps *deps.Deps) *Server {
 	api.Post("/questions", s.GetQuestions) // localhost:8080/api/questions
 
 	api.Post("/registration", s.Registration) // localhost:8080/api/registration
+
+	s.App.Get("/protected/test", s.TestHandler)
 
 	return s
 }

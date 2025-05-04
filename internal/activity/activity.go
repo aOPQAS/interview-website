@@ -50,3 +50,19 @@ func (s *ActivityService) ClaimWeekendReward(studentID string, amountExperience 
 func (s *ActivityService) ClaimReferallReward(studentID string, amountExperience int) error {
 	return nil
 }
+
+func (s *ActivityService) ClaimProjectReward(studentID string, amountExperience int) error {
+	return nil
+}
+
+func (s *ActivityService) ClaimQuestReward(studentID string, amountExperience int) error {
+	return nil
+}
+
+func (s *ActivityService) ClaimQuizReward(studentID string, amountExperience int) error {
+	return nil
+}
+
+func (s *ActivityService) ClaimTestReward(studentID string, amountExperience int) error {
+	return nil
+}

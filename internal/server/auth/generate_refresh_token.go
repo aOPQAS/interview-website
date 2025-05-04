@@ -7,8 +7,8 @@ import (
 )
 
 const (
-	signingKey      = "fj2kiuj219-2jgkJG(UJ!gJG209G1G)"
-	refreshTokenTTL = 30 * 24 * time.Hour
+	signingRefreshKey = "fj2kiuj219-2jgkJG(UJ!gJG209G1G)"
+	refreshTokenTTL   = 30 * 24 * time.Hour
 )
 
 func generateRefreshToken(studentID string) (string, error) {
@@ -19,5 +19,5 @@ func generateRefreshToken(studentID string) (string, error) {
 	}
 
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
-	return token.SignedString([]byte(signingKey))
+	return token.SignedString([]byte(signingRefreshKey))
 }

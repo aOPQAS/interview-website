@@ -1,4 +1,4 @@
-package server
+package password
 
 import (
 	"log"
@@ -53,7 +53,7 @@ func passwordEntory(password string) string {
 		return "Password is too weak"
 	}
 	if entropy < 60 {
-		return "Your password is weak"
+		return "Password is weak"
 	}
 	if entropy < 80 {
 		return "Normal password"
@@ -64,3 +64,9 @@ func passwordEntory(password string) string {
 		return "Excellent password"
 	}
 }
+
+// Password is too weak   | < 40      | `123456`           |
+// password is weak       | 40–59     | `abcdefghij`       |
+// Normal password        | 60–74     | `abcdefghij1A`     |
+// Good password          | 75–89     | `Abcdef1@ghij`     |
+// Excellent password     | 90+       | `Aj8@fGk$1pZo`     |
