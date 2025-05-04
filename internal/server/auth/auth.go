@@ -3,7 +3,12 @@ package server
 import (
 	"net/http"
 
+<<<<<<< HEAD
 	"github.com/BackendTigr/Backend2/internal/server"
+=======
+	"github.com/BackendTigr/Backend2/internal/deps"
+
+>>>>>>> 44af06c09489e5693aa200118fbab243c064d242
 	"github.com/gofiber/fiber/v2"
 	"github.com/golang-jwt/jwt/v5"
 	"golang.org/x/crypto/bcrypt"
@@ -23,6 +28,23 @@ func Authenticate(s *server.Server, c *fiber.Ctx) error {
 		Email    string `json:"email"`
 		Password string `json:"password"`
 	}
+
+	// проверяем формат данных
+	// var input user
+	// if err := c.BodyParser(&input); err != nil {
+	// 	return newErrorResponse(c, http.StatusBadRequest, err.Error())
+	// }
+
+	// TODO:
+
+	// 2. Получаем пользователя из базы по email
+	// (и его захешированный пароль)
+
+	// 3. Сравниваем введённый пароль с хешем
+	// code...
+
+	// 4. Генерируем access и refresh токены
+	// code...
 
 	// check the data format
 	var input user
