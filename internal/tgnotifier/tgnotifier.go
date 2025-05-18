@@ -1,8 +1,6 @@
 package tgnotifier
 
 import (
-	"log"
-
 	tgbotapi "github.com/go-telegram-bot-api/telegram-bot-api/v5"
 )
 
@@ -16,19 +14,17 @@ type TelegramNotifier struct {
 }
 
 // функция для создания бота
-func New(botToken string, myID int64) *TelegramNotifier {
+func New(botToken string, myID int64) (*TelegramNotifier, error) {
 	bot, err := tgbotapi.NewBotAPI(botToken)
-	// проверяем смогли ли мы создать бота, если нет, то вызываем фатальную ошибку
 	if err != nil {
-		log.Fatal("произошла ошибка когда мы создавали бота", err)
-		return nil
+		return nil, err
 	}
 
 	// возвращаем TelegramNotifier с ботом и ID пользователя
 	return &TelegramNotifier{
 		bot:  bot,
 		MyID: myID,
-	}
+	}, nil
 }
 
 // метод для отправки уведомлений

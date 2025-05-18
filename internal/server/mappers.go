@@ -1,13 +1,12 @@
-package mappers
+package server
 
 import (
 	"time"
 
-	"github.com/BackendTigr/Backend2/internal/server/handlers/handlers"
 	"github.com/BackendTigr/Backend2/pkg/models"
 )
 
-func UpdateStudentRequestToStudentDomain(req handlers.UpdateStudentRequest) models.Student {
+func UpdateStudentRequestToStudentDomain(req updateStudentRequest) models.Student {
 	return models.Student{
 		ID:             req.ID,
 		Name:           req.Name,

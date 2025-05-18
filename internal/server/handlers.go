@@ -1,0 +1,129 @@
+package server
+
+import (
+	"github.com/gofiber/fiber/v2"
+)
+
+type getMentorRequest struct {
+	Name     string `json:"name"`
+	Lastname string `json:"lastname"`
+}
+
+func (s *Server) GetMentors(c *fiber.Ctx) error {
+	var req getMentorRequest
+
+	if err := c.BodyParser(&req); err != nil {
+		return s.BadRequest(c, err)
+	}
+
+	resp, err := s.Deps.PG.GetMentors(req.Name, req.Lastname)
+	if err != nil {
+		return s.InternalServerError(c, err)
+	}
+	return c.JSON(resp)
+}
+
+type getCourseRequest struct {
+	Name        string `json:"name"`
+	CoursePrice int    `json:"course_price"`
+}
+
+func (s *Server) GetCourses(c *fiber.Ctx) error {
+	var req getCourseRequest
+
+	if err := c.BodyParser(&req); err != nil {
+		return s.BadRequest(c, err)
+	}
+
+	resp, err := s.Deps.PG.GetCourses(req.Name, req.CoursePrice)
+	if err != nil {
+		return s.InternalServerError(c, err)
+	}
+
+	return c.JSON(resp)
+}
+
+type getChapterRequest struct {
+	Idx      string `json:"idx"`
+	CourseID string `json:"course_id"`
+	Name     string `json:"name"`
+}
+
+func (s *Server) GetChapters(c *fiber.Ctx) error {
+	var req getChapterRequest
+
+	if err := c.BodyParser(&req); err != nil {
+		return s.BadRequest(c, err)
+	}
+
+	resp, err := s.Deps.PG.GetChapters(req.Idx, req.CourseID, req.Name)
+	if err != nil {
+		return s.InternalServerError(c, err)
+	}
+
+	return c.JSON(resp)
+}
+
+type getThemeRequest struct {
+	Idx       string `json:"idx"`
+	ChapterID string `json:"chapter_id"`
+	Name      string `json:"name"`
+}
+
+func (s *Server) GetThemes(c *fiber.Ctx) error {
+	var req getThemeRequest
+
+	if err := c.BodyParser(&req); err != nil {
+		return s.BadRequest(c, err)
+	}
+
+	// s.deps.TG.Notify("функция getTheme была вызвана")
+
+	resp, err := s.Deps.PG.GetThemes(req.Idx, req.ChapterID, req.Name)
+	if err != nil {
+		return s.InternalServerError(c, err)
+	}
+
+	return c.JSON(resp)
+}
+
+type getQuestionRequest struct {
+	Idx     string `json:"idx"`
+	ThemeID string `json:"theme_id"`
+	Name    string `json:"name"`
+}
+
+func (s *Server) GetQuestions(c *fiber.Ctx) error {
+	var req getQuestionRequest
+
+	if err := c.BodyParser(&req); err != nil {
+		return s.BadRequest(c, err)
+	}
+
+	resp, err := s.Deps.PG.GetQuestions(req.Idx, req.ThemeID, req.Name)
+	if err != nil {
+		return s.InternalServerError(c, err)
+	}
+
+	return c.JSON(resp)
+}
+
+type getRequestUser struct {
+	Email    string `json:"email"`
+	Password string `json:"password"`
+}
+
+func (s *Server) GetRequestUser(c *fiber.Ctx) error {
+	var req getRequestUser
+
+	if err := c.BodyParser(&req); err != nil {
+		return s.BadRequest(c, err)
+	}
+
+	resp, err := s.Deps.PG.GetStudentByEmailAndPassword(req.Email, req.Password)
+	if err != nil {
+		return s.InternalServerError(c, err)
+	}
+
+	return c.JSON(resp)
+}

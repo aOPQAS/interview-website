@@ -4,10 +4,9 @@ import (
 	"errors"
 	"strings"
 
+	"github.com/BackendTigr/Backend2/internal/auth"
 	"github.com/gofiber/fiber/v2"
 	"github.com/golang-jwt/jwt/v5"
-
-	"github.com/BackendTigr/Backend2/internal/server/auth"
 )
 
 func parseToken(tokenString string) (*jwt.Token, error) {

@@ -1,10 +1,9 @@
-package auth
+package server
 
 import (
 	"net/http"
 
-	"github.com/BackendTigr/Backend2/internal/server"
-	jwtUtil "github.com/BackendTigr/Backend2/internal/server/jwtUtil"
+	"github.com/BackendTigr/Backend2/internal/auth"
 	"github.com/gofiber/fiber/v2"
 	"github.com/golang-jwt/jwt/v5"
 	"golang.org/x/crypto/bcrypt"
@@ -19,7 +18,7 @@ import (
 // OAuth2 -> vk-trash, gmail, github
 
 // login and get JWT (access and refresh tokens)
-func Authenticate(s *server.Server, c *fiber.Ctx) error {
+func (s *Server) Authenticate(c *fiber.Ctx) error {
 	type user struct {
 		Email    string `json:"email"`
 		Password string `json:"password"`
@@ -51,14 +50,14 @@ func Authenticate(s *server.Server, c *fiber.Ctx) error {
 	}
 
 	// 4. Generate access and refresh tokens
-	accessToken, err := jwtUtil.GenerateAccessToken(student.ID)
+	accessToken, err := auth.GenerateAccessToken(student.ID)
 	if err != nil {
 		return c.Status(fiber.StatusUnauthorized).JSON(fiber.Map{
 			"error": fiber.ErrUnauthorized.Message,
 		})
 	}
 
-	refreshToken, err := jwtUtil.GenerateRefreshToken(student.ID)
+	refreshToken, err := auth.GenerateRefreshToken(student.ID)
 	if err != nil {
 		return c.Status(fiber.StatusUnauthorized).JSON(fiber.Map{
 			"error": fiber.ErrUnauthorized.Message,
@@ -75,7 +74,7 @@ func Authenticate(s *server.Server, c *fiber.Ctx) error {
 // обновление access и refresh токена
 // обновляем access токен через refresh токен
 // если refresh токен истек то мы просим пользователя залогиниться заново
-func RefreshAndAccess(s *server.Server, c *fiber.Ctx) error {
+func (s *Server) RefreshAndAccess(c *fiber.Ctx) error {
 	type request struct {
 		RefreshToken string `json:"refresh_token"`
 	}
@@ -88,7 +87,7 @@ func RefreshAndAccess(s *server.Server, c *fiber.Ctx) error {
 	}
 
 	token, err := jwt.ParseWithClaims(input.RefreshToken, &jwt.RegisteredClaims{}, func(token *jwt.Token) (interface{}, error) {
-		return []byte(jwtUtil.SigningRefreshKey), nil
+		return []byte(auth.SigningRefreshKey), nil
 	})
 	if err != nil || !token.Valid {
 		return c.Status(fiber.StatusUnauthorized).JSON(fiber.Map{
@@ -103,7 +102,7 @@ func RefreshAndAccess(s *server.Server, c *fiber.Ctx) error {
 		})
 	}
 
-	newAccessToken, err := jwtUtil.GenerateAccessToken(claims.Subject)
+	newAccessToken, err := auth.GenerateAccessToken(claims.Subject)
 	if err != nil {
 		return c.Status(fiber.StatusUnauthorized).JSON(fiber.Map{
 			"error": "Failed to generate access token",
@@ -119,7 +118,7 @@ func RefreshAndAccess(s *server.Server, c *fiber.Ctx) error {
 }
 
 // protected endpoint, accessible only with a valid access token
-func TestHandler(s *server.Server, c *fiber.Ctx) error {
+func (s *Server) TestHandler(c *fiber.Ctx) error {
 	return c.JSON(fiber.Map{
 		"message": "You have access to the protected route",
 	})

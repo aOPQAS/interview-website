@@ -13,8 +13,22 @@ import (
 	"github.com/caarlos0/env/v8"
 	"github.com/joho/godotenv"
 	"go.uber.org/zap"
+
+	_ "github.com/BackendTigr/Backend2/docs"
 )
 
+// https://docs.gofiber.io/contrib/swagger/
+
+// @title Fiber Example API
+// @version 1.0
+// @description This is a sample swagger for Fiber
+// @termsOfService http://swagger.io/terms/
+// @contact.name API Support
+// @contact.email fiber@swagger.io
+// @license.name Apache 2.0
+// @license.url http://www.apache.org/licenses/LICENSE-2.0.html
+// @host localhost:8080
+// @BasePath /
 func main() {
 	log.Info("setting default timezone to UTC")
 	if err := os.Setenv("TZ", "UTC"); err != nil {
@@ -57,7 +71,10 @@ func main() {
 		log.Fatal("failed to convert my ID", zap.Error(err))
 	}
 
-	notifier := tgnotifier.New(cfg.Telegram.BotToken, int64(myID))
+	notifier, err := tgnotifier.New(cfg.Telegram.BotToken, int64(myID))
+	if err != nil {
+		log.Info("failed to create Bot Instance", zap.Error(err))
+	}
 
 	s := server.New(&deps.Deps{
 		PG: pg,

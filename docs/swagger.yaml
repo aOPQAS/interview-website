@@ -1,0 +1,72 @@
+basePath: /
+definitions:
+  models.Student:
+    properties:
+      created_at:
+        type: number
+      experience:
+        type: integer
+      id:
+        description: UUID
+        type: string
+      is_subscribed:
+        type: boolean
+      lastname:
+        type: string
+      level:
+        type: integer
+      name:
+        type: string
+      password:
+        type: string
+      subscribed_time:
+        type: number
+      updated_at:
+        type: number
+    type: object
+  server.getStudentsRequest:
+    properties:
+      lastname:
+        type: string
+      level:
+        type: integer
+      name:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact:
+    email: fiber@swagger.io
+    name: API Support
+  description: This is a sample swagger for Fiber
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  termsOfService: http://swagger.io/terms/
+  title: Fiber Example API
+  version: "1.0"
+paths:
+  /api/students:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: users filter
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/server.getStudentsRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: response
+          schema:
+            items:
+              $ref: '#/definitions/models.Student'
+            type: array
+      summary: Get Students
+      tags:
+      - students
+swagger: "2.0"

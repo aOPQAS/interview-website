@@ -1,10 +1,9 @@
-package auth
+package server
 
 import (
 	"net/http"
 	"time"
 
-	"github.com/BackendTigr/Backend2/internal/server"
 	"github.com/gofiber/fiber/v2"
 	"golang.org/x/crypto/bcrypt"
 )
@@ -14,7 +13,7 @@ type registrationRequest struct {
 	Password string `json:"password"`
 }
 
-func Registration(s *server.Server, c *fiber.Ctx) error {
+func (s *Server) Registration(c *fiber.Ctx) error {
 	var req registrationRequest
 
 	if err := c.BodyParser(&req); err != nil {

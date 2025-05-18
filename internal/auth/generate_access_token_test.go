@@ -1,4 +1,4 @@
-package jwtUtil
+package auth
 
 import (
 	"testing"
