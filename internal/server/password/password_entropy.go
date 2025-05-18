@@ -1,18 +1,29 @@
 package password
 
 import (
-	"log"
+	"errors"
 	"math"
 	"unicode"
 )
 
-func passwordEntory(password string) string {
-	if len(password) < 10 {
-		log.Fatal("password must be more than 10 characters")
+const (
+	minPasswordLength = 10
+
+	entropyTooWeakMax = 40.0
+	entropyWeakMax    = 60.0
+	entropyNormalMax  = 80.0
+	entropyGoodMax    = 100.0
+)
+
+var ErrPasswordTooShort = errors.New("password must be more than 10 characters")
+
+func passwordEntropy(password string) (string, error) {
+	if len(password) < minPasswordLength {
+		return "", ErrPasswordTooShort
 	}
 
 	// symbols
-	hasLower, hasUpper, hasDigit, hasSpecial := false, false, false, false
+	var hasLower, hasUpper, hasDigit, hasSpecial bool
 
 	for _, ch := range password {
 		if unicode.IsLower(ch) {
@@ -46,27 +57,20 @@ func passwordEntory(password string) string {
 	}
 
 	// password entropy
-	entropy := 0.0
-	entropy = math.Log2(charsetSize) * float64(len(password))
+	entropy := math.Log2(charsetSize) * float64(len(password))
 
-	if entropy < 40 {
-		return "Password is too weak"
+	if entropy < entropyTooWeakMax {
+		return "Password is too weak", nil
 	}
-	if entropy < 60 {
-		return "Password is weak"
+	if entropy < entropyWeakMax {
+		return "Password is weak", nil
 	}
-	if entropy < 80 {
-		return "Normal password"
+	if entropy < entropyNormalMax {
+		return "Normal password", nil
 	}
-	if entropy < 100 {
-		return "Good password"
-	} else {
-		return "Excellent password"
+	if entropy < entropyGoodMax {
+		return "Good password", nil
 	}
+
+	return "Excellent password", nil
 }
-
-// Password is too weak   | < 40      | `123456`           |
-// password is weak       | 40–59     | `abcdefghij`       |
-// Normal password        | 60–74     | `abcdefghij1A`     |
-// Good password          | 75–89     | `Abcdef1@ghij`     |
-// Excellent password     | 90+       | `Aj8@fGk$1pZo`     |

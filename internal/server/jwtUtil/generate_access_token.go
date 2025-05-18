@@ -1,4 +1,4 @@
-package server
+package jwtUtil
 
 import (
 	"time"
@@ -6,12 +6,10 @@ import (
 	"github.com/golang-jwt/jwt/v5"
 )
 
-const (
-	signingKeyAcces = "f1njJfj12fjJMGKJOofj!(fFJ11)"
-	accesstokenTTL  = 1 * time.Hour
-)
+const accesstokenTTL = 2 * time.Hour
+const SigningKeyAccess = "finjfj12fjJMGKJOofj!(fFJ11)"
 
-func generateAccessToken(studentID string) (string, error) {
+func GenerateAccessToken(studentID string) (string, error) {
 	claims := jwt.RegisteredClaims{
 		Subject:   studentID,
 		ExpiresAt: jwt.NewNumericDate(time.Now().Add(accesstokenTTL)),
@@ -19,5 +17,5 @@ func generateAccessToken(studentID string) (string, error) {
 	}
 
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
-	return token.SignedString([]byte(signingKeyAcces))
+	return token.SignedString([]byte(SigningKeyAccess))
 }

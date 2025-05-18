@@ -9,7 +9,7 @@ import (
 
 // DDoS protection
 
-// ограничить кол-во запросов с одного айпи адреса
+// limit the number of requests from one IP address
 func rateLimit() fiber.Handler {
 	return limiter.New(limiter.Config{
 		Max:        30,
@@ -22,6 +22,6 @@ func rateLimit() fiber.Handler {
 	})
 }
 
-// ограничение размера тела запроса
+// request body size limit
 
-// Проверка Google reCAPTCHA
+// Google reCAPTCHA verification

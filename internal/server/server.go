@@ -2,6 +2,8 @@ package server
 
 import (
 	"github.com/BackendTigr/Backend2/internal/deps"
+	"github.com/BackendTigr/Backend2/internal/server/handler"
+	"github.com/BackendTigr/Backend2/internal/server/middleware"
 	"github.com/gofiber/fiber/v2"
 	"github.com/gofiber/fiber/v2/middleware/cors"
 	"github.com/gofiber/fiber/v2/middleware/recover"
@@ -33,28 +35,34 @@ func New(deps *deps.Deps) *Server {
 	// status checks
 	s.App.Get("/healthz", s.healthzHandler)
 
-	s.App.Use("/protected", s.fiberAuthMiddleware)
+	s.App.Use("/protected", middleware.FiberAuthMiddleware)
 
 	api := s.App.Group("/api") // localhost:8080/api
 
-	api.Post("/students", s.GetStudents) // localhost:8080/api/students
-	api.Post("/students/create", s.CreateStudent)
-	api.Post("/students/update", s.UpdateStudent)
-	api.Post("/students/delete", s.DeleteStudent)
+	api.Post("/students", handler.GetStudents)
+	api.Post("/students/create", handler.CreateStudent)
+	api.Post("/students/update", handler.UpdateStudent)
+	api.Post("/students/delete", handler.DeleteStudent)
 
-	api.Post("/themes", s.GetThemes) // localhost:8080/api/themes
+	// localhost:8080/api/themes
+	api.Post("/themes", handler.GetThemes)
 
-	api.Post("/mentors", s.GetMentors) // localhost:8080/api/mentors
+	// localhost:8080/api/mentors
+	api.Post("/mentors", handler.GetMentors)
 
-	api.Post("/courses", s.GetCourses) // localhost:8080/api/courses
+	// localhost:8080/api/courses
+	api.Post("/courses", handler.GetCourses)
 
-	api.Post("/chapters", s.GetChapters) // localhost:8080/api/chapters
+	// localhost:8080/api/chapters
+	api.Post("/chapters", handler.GetChapters)
 
-	api.Post("/questions", s.GetQuestions) // localhost:8080/api/questions
+	// localhost:8080/api/questions
+	api.Post("/questions", handler.GetQuestions)
 
-	api.Post("/registration", s.Registration) // localhost:8080/api/registration
+	// localhost:8080/api/registration
+	api.Post("/registration", handler.Registration)
 
-	s.App.Get("/protected/test", s.TestHandler)
+	api.Get("/protected/test", handler.TestHandler)
 
 	return s
 }

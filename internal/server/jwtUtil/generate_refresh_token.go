@@ -1,4 +1,4 @@
-package server
+package jwtUtil
 
 import (
 	"time"
@@ -7,11 +7,11 @@ import (
 )
 
 const (
-	signingRefreshKey = "fj2kiuj219-2jgkJG(UJ!gJG209G1G)"
+	SigningRefreshKey = "fj2kiuj219-2jgkJG(UJ!gJG209G1G)"
 	refreshTokenTTL   = 30 * 24 * time.Hour
 )
 
-func generateRefreshToken(studentID string) (string, error) {
+func GenerateRefreshToken(studentID string) (string, error) {
 	claims := jwt.RegisteredClaims{
 		Subject:   studentID,
 		ExpiresAt: jwt.NewNumericDate(time.Now().Add(refreshTokenTTL)),
@@ -19,5 +19,5 @@ func generateRefreshToken(studentID string) (string, error) {
 	}
 
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
-	return token.SignedString([]byte(signingRefreshKey))
+	return token.SignedString([]byte(SigningRefreshKey))
 }

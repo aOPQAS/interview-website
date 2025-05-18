@@ -3,6 +3,8 @@ package handler
 import (
 	"github.com/BackendTigr/Backend2/internal/server"
 	"github.com/gofiber/fiber/v2"
+
+	"github.com/BackendTigr/Backend2/internal/server/mappers"
 )
 
 type getStudentsRequest struct {
@@ -67,7 +69,7 @@ func UpdateStudent(s *server.Server, c *fiber.Ctx) error {
 		return s.BadRequest(c, err)
 	}
 
-	err := s.Deps.PG.UpdateStudent(updateStudentRequestToStudentDomain(req))
+	err := s.Deps.PG.UpdateStudent(mappers.UpdateStudentRequestToStudentDomain(req))
 	if err != nil {
 		return s.InternalServerError(c, err)
 	}

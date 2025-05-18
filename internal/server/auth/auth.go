@@ -1,14 +1,10 @@
-package server
+package auth
 
 import (
 	"net/http"
 
-<<<<<<< HEAD
 	"github.com/BackendTigr/Backend2/internal/server"
-=======
-	"github.com/BackendTigr/Backend2/internal/deps"
-
->>>>>>> 44af06c09489e5693aa200118fbab243c064d242
+	jwtUtil "github.com/BackendTigr/Backend2/internal/server/jwtUtil"
 	"github.com/gofiber/fiber/v2"
 	"github.com/golang-jwt/jwt/v5"
 	"golang.org/x/crypto/bcrypt"
@@ -29,24 +25,6 @@ func Authenticate(s *server.Server, c *fiber.Ctx) error {
 		Password string `json:"password"`
 	}
 
-	// проверяем формат данных
-	// var input user
-	// if err := c.BodyParser(&input); err != nil {
-	// 	return newErrorResponse(c, http.StatusBadRequest, err.Error())
-	// }
-
-	// TODO:
-
-	// 2. Получаем пользователя из базы по email
-	// (и его захешированный пароль)
-
-	// 3. Сравниваем введённый пароль с хешем
-	// code...
-
-	// 4. Генерируем access и refresh токены
-	// code...
-
-	// check the data format
 	var input user
 	if err := c.BodyParser(&input); err != nil {
 		return c.Status(fiber.StatusUnauthorized).JSON(fiber.Map{
@@ -73,14 +51,14 @@ func Authenticate(s *server.Server, c *fiber.Ctx) error {
 	}
 
 	// 4. Generate access and refresh tokens
-	accessToken, err := generateAccessToken(student.ID)
+	accessToken, err := jwtUtil.GenerateAccessToken(student.ID)
 	if err != nil {
 		return c.Status(fiber.StatusUnauthorized).JSON(fiber.Map{
 			"error": fiber.ErrUnauthorized.Message,
 		})
 	}
 
-	refreshToken, err := generateRefreshToken(student.ID)
+	refreshToken, err := jwtUtil.GenerateRefreshToken(student.ID)
 	if err != nil {
 		return c.Status(fiber.StatusUnauthorized).JSON(fiber.Map{
 			"error": fiber.ErrUnauthorized.Message,
@@ -110,7 +88,7 @@ func RefreshAndAccess(s *server.Server, c *fiber.Ctx) error {
 	}
 
 	token, err := jwt.ParseWithClaims(input.RefreshToken, &jwt.RegisteredClaims{}, func(token *jwt.Token) (interface{}, error) {
-		return []byte(signingRefreshKey), nil
+		return []byte(jwtUtil.SigningRefreshKey), nil
 	})
 	if err != nil || !token.Valid {
 		return c.Status(fiber.StatusUnauthorized).JSON(fiber.Map{
@@ -125,7 +103,7 @@ func RefreshAndAccess(s *server.Server, c *fiber.Ctx) error {
 		})
 	}
 
-	newAccessToken, err := generateAccessToken(claims.Subject)
+	newAccessToken, err := jwtUtil.GenerateAccessToken(claims.Subject)
 	if err != nil {
 		return c.Status(fiber.StatusUnauthorized).JSON(fiber.Map{
 			"error": "Failed to generate access token",
