@@ -73,6 +73,9 @@ func New(deps *deps.Deps) *Server {
 	api.Post("/questions/update", s.UpdateQuestion)
 	api.Post("/questions/delete", s.DeleteQuestion)
 
+	api.Post("/generate/career", s.GenerateCareerRecommendations)
+	api.Post("/generate/avatar", s.GenerateAvatar)
+
 	// localhost:8080/api/registration
 	api.Post("/registration", s.Registration)
 
