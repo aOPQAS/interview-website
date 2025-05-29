@@ -24,6 +24,13 @@ definitions:
       updated_at:
         type: number
     type: object
+  server.createStudentRequest:
+    properties:
+      lastname:
+        type: string
+      name:
+        type: string
+    type: object
   server.getStudentsRequest:
     properties:
       lastname:
@@ -67,6 +74,27 @@ paths:
               $ref: '#/definitions/models.Student'
             type: array
       summary: Get Students
+      tags:
+      - students
+  /api/students/create:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: users filter
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/server.createStudentRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: response
+          schema:
+            type: string
+      summary: Create Student
       tags:
       - students
 swagger: "2.0"

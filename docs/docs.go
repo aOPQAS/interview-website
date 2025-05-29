@@ -58,6 +58,39 @@ const docTemplate = `{
                     }
                 }
             }
+        },
+        "/api/students/create": {
+            "post": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "students"
+                ],
+                "summary": "Create Student",
+                "parameters": [
+                    {
+                        "description": "users filter",
+                        "name": "data",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/server.createStudentRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "response",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
         }
     },
     "definitions": {
@@ -94,6 +127,17 @@ const docTemplate = `{
                 },
                 "updated_at": {
                     "type": "number"
+                }
+            }
+        },
+        "server.createStudentRequest": {
+            "type": "object",
+            "properties": {
+                "lastname": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
                 }
             }
         },

@@ -37,6 +37,13 @@ type createStudentRequest struct {
 	Lastname string `json:"lastname" db:"lastname"`
 }
 
+// @Summary Create Student
+// @Tags students
+// @Accept json
+// @Produce json
+// @Param data body createStudentRequest true "users filter"
+// @Success 200 {object} string "response"
+// @Router /api/students/create [post]
 func (s *Server) CreateStudent(c *fiber.Ctx) error {
 	var req createStudentRequest
 

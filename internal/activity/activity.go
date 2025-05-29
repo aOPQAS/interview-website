@@ -25,7 +25,7 @@ func New(deps *deps.Deps) *ActivityService {
 // ! как работает вся система наград?
 
 func (s *ActivityService) ClaimDailyReward(studentID string, amountExperience int) error {
-
+	return nil
 }
 
 func (s *ActivityService) ClaimWeekendReward(studentID string, amountExperience int) error {
@@ -48,7 +48,7 @@ func (s *ActivityService) ClaimWeekendReward(studentID string, amountExperience 
 }
 
 func (s *ActivityService) ClaimReferallReward(studentID string, amountExperience int) error {
-
+	return nil
 }
 
 func (s *ActivityService) ClaimProjectReward(studentID string, amountExperience int) error {

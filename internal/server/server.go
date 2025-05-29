@@ -3,7 +3,6 @@ package server
 import (
 	"github.com/BackendTigr/Backend2/internal/deps"
 	"github.com/BackendTigr/Backend2/internal/middleware"
-	"github.com/BackendTigr/Backend2/internal/safety/ddos"
 	"github.com/gofiber/fiber/v2"
 	"github.com/gofiber/fiber/v2/middleware/cors"
 	"github.com/gofiber/swagger"
@@ -95,7 +94,7 @@ func New(deps *deps.Deps) *Server {
 		OAuth2RedirectUrl: "http://localhost:8080/swagger/oauth2-redirect.html",
 	}))
 
-	s.App.Get("/captcha-key", s.GetCaptchaKey)
+	// s.App.Get("/captcha-key", s.GetCaptchaKey)
 
 	return s
 }
@@ -126,8 +125,8 @@ func (s *Server) Unauthorized(c *fiber.Ctx) error {
 	return c.Status(fiber.StatusUnauthorized).JSON(response{fiber.ErrUnauthorized.Message})
 }
 
-func (s *Server) GetCaptchaKey(c *fiber.Ctx) error {
-	return c.JSON(fiber.Map{
-		"site_key": ddos.GetHCaptchaSiteKey(),
-	})
-}
+// func (s *Server) GetCaptchaKey(c *fiber.Ctx) error {
+// 	return c.JSON(fiber.Map{
+// 		"site_key": ddos.GetHCaptchaSiteKey(),
+// 	})
+// }
