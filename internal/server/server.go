@@ -3,6 +3,7 @@ package server
 import (
 	"github.com/BackendTigr/Backend2/internal/deps"
 	"github.com/BackendTigr/Backend2/internal/middleware"
+	"github.com/BackendTigr/Backend2/internal/safety/ddos"
 	"github.com/gofiber/fiber/v2"
 	"github.com/gofiber/fiber/v2/middleware/cors"
 	"github.com/gofiber/swagger"
@@ -45,18 +46,33 @@ func New(deps *deps.Deps) *Server {
 
 	// localhost:8080/api/themes
 	api.Post("/themes", s.GetThemes)
+	api.Post("/themes/create", s.CreateTheme)
+	api.Post("/themes/update", s.UpdateTheme)
+	api.Post("/themes/delete", s.DeleteTheme)
 
 	// localhost:8080/api/mentors
 	api.Post("/mentors", s.GetMentors)
+	api.Post("/mentors/create", s.CreateMentor)
+	api.Post("/mentors/update", s.UpdateMentor)
+	api.Post("/mentors/delete", s.DeleteMentor)
 
 	// localhost:8080/api/courses
 	api.Post("/courses", s.GetCourses)
+	api.Post("/courses/create", s.CreateCourse)
+	api.Post("/courses/update", s.UpdateCourse)
+	api.Post("/courses/delete", s.DeleteCourse)
 
 	// localhost:8080/api/chapters
 	api.Post("/chapters", s.GetChapters)
+	api.Post("/chapters/create", s.CreateChapter)
+	api.Post("/chapters/update", s.UpdateChapter)
+	api.Post("/chapters/delete", s.DeleteChapter)
 
 	// localhost:8080/api/questions
 	api.Post("/questions", s.GetQuestions)
+	api.Post("/questions/create", s.CreateQuestion)
+	api.Post("/questions/update", s.UpdateQuestion)
+	api.Post("/questions/delete", s.DeleteQuestion)
 
 	// localhost:8080/api/registration
 	api.Post("/registration", s.Registration)
@@ -78,6 +94,8 @@ func New(deps *deps.Deps) *Server {
 		// Ability to change OAuth2 redirect uri location
 		OAuth2RedirectUrl: "http://localhost:8080/swagger/oauth2-redirect.html",
 	}))
+
+	s.App.Get("/captcha-key", s.GetCaptchaKey)
 
 	return s
 }
@@ -106,4 +124,10 @@ func (s *Server) BadRequest(c *fiber.Ctx, err error) error {
 
 func (s *Server) Unauthorized(c *fiber.Ctx) error {
 	return c.Status(fiber.StatusUnauthorized).JSON(response{fiber.ErrUnauthorized.Message})
+}
+
+func (s *Server) GetCaptchaKey(c *fiber.Ctx) error {
+	return c.JSON(fiber.Map{
+		"site_key": ddos.GetHCaptchaSiteKey(),
+	})
 }

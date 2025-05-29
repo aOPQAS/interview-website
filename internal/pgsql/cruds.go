@@ -35,6 +35,35 @@ func (c *Client) GetStudents(name string, lastname string, level int) ([]models.
 	return resp, nil
 }
 
+func (c *Client) RegisterUser(email string, password []byte, createdAt, updatedAt time.Time) error {
+	session := c.GetSession()
+	_, err := session.Exec(`INSERT INTO users (email, password, created_at, updated_at) VALUES (?, ?, ?, ?)`, email, password, createdAt, updatedAt)
+	return err
+}
+
+func (c *Client) GetMentors(name string, lastname string) ([]models.Mentor, error) {
+	m := c.GetSession()
+
+	resp := []models.Mentor{}
+
+	stmt := m.Select("*").From("mentor")
+
+	if len(name) != 0 {
+		stmt = stmt.Where("name = ?", name)
+	}
+
+	if len(lastname) != 0 {
+		stmt = stmt.Where("lastname = ?", lastname)
+	}
+
+	_, err := stmt.Load(&resp)
+	if err != nil {
+		return resp, fmt.Errorf("failed to get mentors: %w", err)
+	}
+
+	return resp, nil
+}
+
 func (c *Client) CreateStudent(name, lastname string) (string, error) {
 	s := c.GetSession()
 
@@ -89,33 +118,63 @@ func (c *Client) DeleteStudent(id string) error {
 	return nil
 }
 
-func (c *Client) RegisterUser(email string, password []byte, createdAt, updatedAt time.Time) error {
-	session := c.GetSession()
-	_, err := session.Exec(`INSERT INTO users (email, password, created_at, updated_at) VALUES (?, ?, ?, ?)`, email, password, createdAt, updatedAt)
-	return err
+func (c *Client) CreateMentor(name, lastname string) (string, error) {
+	s := c.GetSession()
+
+	createdID := uuid.New().String()
+
+	stmt := s.InsertInto("mentor").Columns(
+		"id",
+		"name",
+		"lastname",
+	).Values(
+		createdID,
+		name,
+		lastname,
+	)
+
+	if _, err := stmt.Exec(); err != nil {
+		return "", fmt.Errorf("failed to CreateMentor: %w", err)
+	}
+
+	return createdID, nil
 }
 
-func (c *Client) GetMentors(name string, lastname string) ([]models.Mentor, error) {
-	m := c.GetSession()
+func (c *Client) UpdateMentor(req models.Mentor) error {
+	s := c.GetSession()
 
-	resp := []models.Mentor{}
+	stmt := s.Update("mentor").SetMap(map[string]interface{}{
+		"name":              req.Name,
+		"lastname":          req.Lastname,
+		"image_url":         req.ImageURL,
+		"occupation":        req.Occupation,
+		"company_name":      req.CompanyName,
+		"grade":             req.Grade,
+		"experience":        req.Experience,
+		"description":       req.Description,
+		"skills":            req.Skills,
+		"services":          req.Services,
+		"price_for_service": req.PriceForService,
+		"updated_at":        req.UpdatedAt,
+	}).Where("id = ?", req.ID)
 
-	stmt := m.Select("*").From("mentor")
-
-	if len(name) != 0 {
-		stmt = stmt.Where("name = ?", name)
+	if _, err := stmt.Exec(); err != nil {
+		return fmt.Errorf("failed to UpdateMentor: %w", err)
 	}
 
-	if len(lastname) != 0 {
-		stmt = stmt.Where("lastname = ?", lastname)
+	return nil
+}
+
+func (c *Client) DeleteMentor(id string) error {
+	s := c.GetSession()
+
+	stmt := s.DeleteFrom("mentor").Where("id = ?", id)
+
+	if _, err := stmt.Exec(); err != nil {
+		return fmt.Errorf("failed to DeleteMentor: %w", err)
 	}
 
-	_, err := stmt.Load(&resp)
-	if err != nil {
-		return resp, fmt.Errorf("failed to get mentors: %w", err)
-	}
-
-	return resp, nil
+	return nil
 }
 
 func (c *Client) GetCourses(name string, coursePrice int) ([]models.Course, error) {
@@ -139,6 +198,62 @@ func (c *Client) GetCourses(name string, coursePrice int) ([]models.Course, erro
 	}
 
 	return resp, nil
+}
+
+func (c *Client) CreateCourse(name, description, imageURL string, coursePrice int) (string, error) {
+	s := c.GetSession()
+
+	createdID := uuid.New().String()
+
+	stmt := s.InsertInto("course").Columns(
+		"id",
+		"name",
+		"description",
+		"image_url",
+		"course_price",
+	).Values(
+		createdID,
+		name,
+		description,
+		imageURL,
+		coursePrice,
+	)
+
+	if _, err := stmt.Exec(); err != nil {
+		return "", fmt.Errorf("failed to CreateCourse: %w", err)
+	}
+
+	return createdID, nil
+}
+
+func (c *Client) UpdateCourse(req models.Course) error {
+	s := c.GetSession()
+
+	stmt := s.Update("course").SetMap(map[string]interface{}{
+		"name":         req.Name,
+		"description":  req.Description,
+		"image_url":    req.ImageURL,
+		"course_price": req.CoursePrice,
+		"updated_at":   float64(time.Now().Unix()),
+	}).Where("id = ?", req.ID)
+
+	if _, err := stmt.Exec(); err != nil {
+		return fmt.Errorf("failed to UpdateCourse: %w", err)
+	}
+
+	return nil
+}
+
+func (c *Client) DeleteCourse(id string) error {
+	s := c.GetSession()
+
+	stmt := s.DeleteFrom("course").Where("id = ?", id)
+
+	if _, err := stmt.Exec(); err != nil {
+		return fmt.Errorf("failed to DeleteCourse: %w", err)
+	}
+
+	return nil
 }
 
 func (c *Client) GetChapters(idx string, courseID string, name string) ([]models.Chapter, error) {
@@ -168,6 +283,63 @@ func (c *Client) GetChapters(idx string, courseID string, name string) ([]models
 	return resp, nil
 }
 
+func (c *Client) CreateChapter(ID, Idx, CourseID, name, description string) (string, error) {
+	s := c.GetSession()
+
+	createdID := uuid.New().String()
+
+	stmt := s.InsertInto("chapter").Columns(
+		"id",
+		"idx",
+		"course_id",
+		"name",
+		"description",
+	).Values(
+		createdID,
+		Idx,
+		CourseID,
+		name,
+		description,
+	)
+
+	if _, err := stmt.Exec(); err != nil {
+		return "", fmt.Errorf("failed to CreateChapter: %w", err)
+	}
+
+	return createdID, nil
+}
+
+func (c *Client) UpdateChapter(req models.Chapter) error {
+	s := c.GetSession()
+
+	stmt := s.Update("chapter").SetMap(map[string]interface{}{
+		"id":          req.ID,
+		"idx":         req.Idx,
+		"course_id":   req.CourseID,
+		"name":        req.Name,
+		"description": req.Description,
+		"updated_at":  float64(time.Now().Unix()),
+	}).Where("id = ?", req.ID)
+
+	if _, err := stmt.Exec(); err != nil {
+		return fmt.Errorf("failed to UpdateChapter: %w", err)
+	}
+
+	return nil
+}
+
+func (c *Client) DeleteChapter(id string) error {
+	s := c.GetSession()
+
+	stmt := s.DeleteFrom("chapter").Where("id = ?", id)
+
+	if _, err := stmt.Exec(); err != nil {
+		return fmt.Errorf("failed to DeleteChapter: %w", err)
+	}
+
+	return nil
+}
+
 func (c *Client) GetThemes(idx string, chapterid string, name string) ([]models.Theme, error) {
 	t := c.GetSession()
 
@@ -195,6 +367,63 @@ func (c *Client) GetThemes(idx string, chapterid string, name string) ([]models.
 	return resp, nil
 }
 
+func (c *Client) CreateTheme(Idx, ChapterID, name, description string) (string, error) {
+	s := c.GetSession()
+
+	createdID := uuid.New().String()
+
+	stmt := s.InsertInto("theme").Columns(
+		"id",
+		"idx",
+		"chapter_id",
+		"name",
+		"description",
+	).Values(
+		createdID,
+		Idx,
+		ChapterID,
+		name,
+		description,
+	)
+
+	if _, err := stmt.Exec(); err != nil {
+		return "", fmt.Errorf("failed to CreateTheme: %w", err)
+	}
+
+	return createdID, nil
+}
+
+func (c *Client) UpdateTheme(req models.Theme) error {
+	s := c.GetSession()
+
+	stmt := s.Update("theme").SetMap(map[string]interface{}{
+		"id":          req.ID,
+		"idx":         req.Idx,
+		"chapter_id":  req.ChapterID,
+		"name":        req.Name,
+		"description": req.Description,
+		"updated_at":  float64(time.Now().Unix()),
+	}).Where("id = ?", req.ID)
+
+	if _, err := stmt.Exec(); err != nil {
+		return fmt.Errorf("failed to UpdateTheme: %w", err)
+	}
+
+	return nil
+}
+
+func (c *Client) DeleteTheme(id string) error {
+	s := c.GetSession()
+
+	stmt := s.DeleteFrom("theme").Where("id = ?", id)
+
+	if _, err := stmt.Exec(); err != nil {
+		return fmt.Errorf("failed to DeleteTheme: %w", err)
+	}
+
+	return nil
+}
+
 func (c *Client) GetQuestions(idx string, themeid string, name string) ([]models.Question, error) {
 	q := c.GetSession()
 
@@ -220,6 +449,66 @@ func (c *Client) GetQuestions(idx string, themeid string, name string) ([]models
 	}
 
 	return resp, nil
+}
+
+func (c *Client) CreateQuestion(Idx, ThemeID, name, description, answer string) (string, error) {
+	s := c.GetSession()
+
+	createdID := uuid.New().String()
+
+	stmt := s.InsertInto("question").Columns(
+		"id",
+		"idx",
+		"theme_id",
+		"name",
+		"description",
+		"answer",
+	).Values(
+		createdID,
+		Idx,
+		ThemeID,
+		name,
+		description,
+		answer,
+	)
+
+	if _, err := stmt.Exec(); err != nil {
+		return "", fmt.Errorf("failed to CreateQuestion: %w", err)
+	}
+
+	return createdID, nil
+}
+
+func (c *Client) UpdateQuestion(req models.Question) error {
+	s := c.GetSession()
+
+	stmt := s.Update("question").SetMap(map[string]interface{}{
+		"id":          req.ID,
+		"idx":         req.Idx,
+		"theme_id":    req.ThemeID,
+		"name":        req.Name,
+		"description": req.Description,
+		"answer":      req.Answer,
+		"updated_at":  float64(time.Now().Unix()),
+	}).Where("id = ?", req.ID)
+
+	if _, err := stmt.Exec(); err != nil {
+		return fmt.Errorf("failed to UpdateQuestion: %w", err)
+	}
+
+	return nil
+}
+
+func (c *Client) DeleteQuestion(id string) error {
+	s := c.GetSession()
+
+	stmt := s.DeleteFrom("question").Where("id = ?", id)
+
+	if _, err := stmt.Exec(); err != nil {
+		return fmt.Errorf("failed to DeleteQuestion: %w", err)
+	}
+
+	return nil
 }
 
 func (c *Client) GetStudentByEmailAndPassword(email string, password string) ([]models.Student, error) {

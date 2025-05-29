@@ -1,4 +1,4 @@
-package server
+package ddos
 
 import (
 	"time"
@@ -6,8 +6,6 @@ import (
 	"github.com/gofiber/fiber/v2"
 	"github.com/gofiber/fiber/v2/middleware/limiter"
 )
-
-// DDoS protection
 
 // limit the number of requests from one IP address
 func rateLimit() fiber.Handler {
@@ -21,7 +19,3 @@ func rateLimit() fiber.Handler {
 		},
 	})
 }
-
-// request body size limit
-
-// Google reCAPTCHA verification
