@@ -11,10 +11,10 @@ create table if not exists student (
     personal_access_token text not null unique,
 
     referall_link text not null unique,
+    referall_clicks int not null default 0
 
     created_at numeric not null default extract(epoch from now()),
     updated_at numeric not null default extract(epoch from now())
-
 )
 
 create table if not exists mentor (
@@ -28,7 +28,7 @@ create table if not exists mentor (
     grade text not null default 'senior',
     experience text not null default '3 years',
     description text not null default 'talented backend developer',
-    
+
     skills text[] not null default '{golang, backend}',
     services text[] not null default '{cv, work}',
 
@@ -53,7 +53,7 @@ create table if not exists chapter (
     course_id text not null default '1',
     name text not null default 'concurrency',
     description text not null default 'all about concurrency'
-)   
+)
 
 create table if not exists theme (
     id uuid,

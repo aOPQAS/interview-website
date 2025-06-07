@@ -2,6 +2,13 @@ package server
 
 import "github.com/gofiber/fiber/v2"
 
+// @Summary Get Mentors
+// @Tags mentors
+// @Accept json
+// @Produce json
+// @Param data body getMentorRequest true "mentors filter"
+// @Success 200 {array} models.Mentors "response"
+// @Router /api/mentors [post]
 type getMentorRequest struct {
 	Name     string `json:"name"`
 	Lastname string `json:"lastname"`
@@ -21,8 +28,21 @@ func (s *Server) GetMentors(c *fiber.Ctx) error {
 	return c.JSON(resp)
 }
 
+// @Summary Create Mentors
+// @Tags mentors
+// @Accept json
+// @Produce json
+// @Param data body createMentorRequest true "created mentor ID"
+// @Success 200 {object} models.Mentors "response"
+// @Router /api/mentor/create [post]
+type createMentorRequest struct {
+	ID       string `json:"id" db:"id"`
+	Name     string `json:"name" db:"name"`
+	Lastname string `json:"lastname" db:"lastname"`
+}
+
 func (s *Server) CreateMentor(c *fiber.Ctx) error {
-	var req getMentorRequest
+	var req createMentorRequest
 
 	if err := c.BodyParser(&req); err != nil {
 		return s.BadRequest(c, err)
@@ -35,6 +55,13 @@ func (s *Server) CreateMentor(c *fiber.Ctx) error {
 	return c.JSON(id)
 }
 
+// @Summary Update Mentors
+// @Tags mentors
+// @Accept json
+// @Produce json
+// @Param data body updateMentorRequest true "Mentor data"
+// @Success 200 {object} models.Mentors "response"
+// @Router /api/mentor/update [post]
 type updateMentorRequest struct {
 	ID       string `json:"id" db:"id"`
 	Name     string `json:"name" db:"name"`
@@ -71,12 +98,19 @@ func (s *Server) UpdateMentor(c *fiber.Ctx) error {
 	return s.ResponseOK(c)
 }
 
+// @Summary Delete Mentors
+// @Tags mentors
+// @Accept json
+// @Produce json
+// @Param data body deleteMentorRequest true "deleted"
+// @Success 200 {object} models.Mentors "response"
+// @Router /api/mentor/delete [post]
 type deleteMentorRequest struct {
 	ID string `json:"id"`
 }
 
 func (s *Server) DeleteMentor(c *fiber.Ctx) error {
-	var req deleteStudentRequest
+	var req deleteMentorRequest
 
 	if err := c.BodyParser(&req); err != nil {
 		return s.BadRequest(c, err)

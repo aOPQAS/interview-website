@@ -3,6 +3,7 @@ package server
 import (
 	"github.com/BackendTigr/Backend2/internal/deps"
 	"github.com/BackendTigr/Backend2/internal/middleware"
+	"github.com/BackendTigr/Backend2/internal/safety/ddos"
 	"github.com/gofiber/fiber/v2"
 	"github.com/gofiber/fiber/v2/middleware/cors"
 	"github.com/gofiber/swagger"
@@ -23,6 +24,7 @@ func New(deps *deps.Deps) *Server {
 
 	s.App.Use(cors.New())
 
+	s.App.Use(ddos.RateLimitMiddleware())
 	// panic recovery
 	// s.App.Use(recover.New(
 	// 	recover.Config{

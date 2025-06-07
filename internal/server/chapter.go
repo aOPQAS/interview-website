@@ -2,6 +2,13 @@ package server
 
 import "github.com/gofiber/fiber/v2"
 
+// @Summary Get Chapter
+// @Tags chapters
+// @Accept json
+// @Produce json
+// @Param data body getChapterRequest true "chapters filter"
+// @Success 200 {array} models.Chapters "response"
+// @Router /api/chapters [post]
 type getChapterRequest struct {
 	Idx      string `json:"idx"`
 	CourseID string `json:"course_id"`
@@ -23,7 +30,14 @@ func (s *Server) GetChapters(c *fiber.Ctx) error {
 	return c.JSON(resp)
 }
 
-type CreateChapterRequest struct {
+// @Summary Create Chapter
+// @Tags chapters
+// @Accept json
+// @Produce json
+// @Param data body createChapterRequest true "created chapter ID"
+// @Success 200 {object} models.Chapters "response"
+// @Router /api/chapters/create [post]
+type createChapterRequest struct {
 	Idx         string `json:"idx"`
 	CourseID    string `json:"course_id"`
 	Name        string `json:"name"`
@@ -31,7 +45,7 @@ type CreateChapterRequest struct {
 }
 
 func (s *Server) CreateChapter(c *fiber.Ctx) error {
-	var req CreateChapterRequest
+	var req createChapterRequest
 
 	if err := c.BodyParser(&req); err != nil {
 		return s.BadRequest(c, err)
@@ -45,6 +59,13 @@ func (s *Server) CreateChapter(c *fiber.Ctx) error {
 	return c.JSON(id)
 }
 
+// @Summary Update Chapter
+// @Tags chapters
+// @Accept json
+// @Produce json
+// @Param data body updateChapterRequest true "Chapter data"
+// @Success 200 {object} models.Chapters "response"
+// @Router /api/chapters/update [post]
 type updateChapterRequest struct {
 	ID          string `json:"id" db:"id"`
 	Idx         string `json:"idx"`
@@ -68,6 +89,13 @@ func (s *Server) UpdateChapter(c *fiber.Ctx) error {
 	return s.ResponseOK(c)
 }
 
+// @Summary Delete Chapter
+// @Tags chapters
+// @Accept json
+// @Produce json
+// @Param data body deleteChapterRequest true "deleted"
+// @Success 200 {object} models.Chapters "response"
+// @Router /api/chapters/delete [post]
 type deleteChapterRequest struct {
 	ID string `json:"id"`
 }

@@ -1,21 +1,48 @@
 package ddos
 
 import (
+	"sync"
 	"time"
 
 	"github.com/gofiber/fiber/v2"
-	"github.com/gofiber/fiber/v2/middleware/limiter"
 )
 
-// limit the number of requests from one IP address
-func rateLimit() fiber.Handler {
-	return limiter.New(limiter.Config{
-		Max:        30,
-		Expiration: 1 * time.Minute,
-		LimitReached: func(c *fiber.Ctx) error {
-			return c.Status(fiber.StatusTooManyRequests).JSON(fiber.Map{
-				"error": "Too many requests. Please slow down",
-			})
-		},
-	})
+type clientData struct {
+	Requests int
+	LastSeen time.Time
+}
+
+var (
+	clients        = make(map[string]*clientData)
+	mu             sync.Mutex
+	rateLimit      = 10
+	windowDuration = 1 * time.Second
+)
+
+func RateLimitMiddleware() fiber.Handler {
+	return func(c *fiber.Ctx) error {
+		ip := c.IP()
+
+		mu.Lock()
+		defer mu.Unlock()
+
+		now := time.Now()
+		client, exists := clients[ip]
+
+		if !exists || now.Sub(client.LastSeen) > windowDuration {
+			clients[ip] = &clientData{
+				Requests: 1,
+				LastSeen: now,
+			}
+		} else {
+			if client.Requests >= rateLimit {
+				return c.Status(fiber.StatusTooManyRequests).JSON(fiber.Map{
+					"error": "Rate Limit exceeded. Try again later.",
+				})
+			}
+			client.Requests++
+		}
+
+		return c.Next()
+	}
 }

@@ -42,7 +42,7 @@ type createStudentRequest struct {
 // @Accept json
 // @Produce json
 // @Param data body createStudentRequest true "users filter"
-// @Success 200 {object} string "response"
+// @Success 200 {object} models.Student "response"
 // @Router /api/students/create [post]
 func (s *Server) CreateStudent(c *fiber.Ctx) error {
 	var req createStudentRequest
@@ -59,6 +59,13 @@ func (s *Server) CreateStudent(c *fiber.Ctx) error {
 	return c.JSON(id)
 }
 
+// @Summary Update Student
+// @Tags students
+// @Accept json
+// @Produce json
+// @Param data body updateStudentRequest true "users filter"
+// @Success 200 {object} models.Student "response"
+// @Router /api/students/update [post]
 type updateStudentRequest struct {
 	ID       string `json:"id" db:"id"`
 	Name     string `json:"name" db:"name"`
@@ -86,6 +93,13 @@ func (s *Server) UpdateStudent(c *fiber.Ctx) error {
 	return s.ResponseOK(c)
 }
 
+// @Summary Delete Student
+// @Tags students
+// @Accept json
+// @Produce json
+// @Param data body deleteStudentRequest true "users filter"
+// @Success 200 {object} models.Student "response"
+// @Router /api/students/delete [post]
 type deleteStudentRequest struct {
 	ID string `json:"id"`
 }
