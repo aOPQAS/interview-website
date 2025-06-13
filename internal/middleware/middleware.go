@@ -22,7 +22,7 @@ func FiberAuthMiddleware(c *fiber.Ctx) error {
 	authHeader := c.Get("Authorization")
 	if authHeader == "" {
 		return c.Status(fiber.StatusUnauthorized).JSON(fiber.Map{
-			"error": "Токен не предоставлен",
+			"error": "The token is not provided",
 		})
 	}
 

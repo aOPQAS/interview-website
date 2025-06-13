@@ -1,6 +1,8 @@
 package server
 
-import "github.com/gofiber/fiber/v2"
+import (
+	"github.com/gofiber/fiber/v2"
+)
 
 type getStudentsRequest struct {
 	Name     string `json:"name"`

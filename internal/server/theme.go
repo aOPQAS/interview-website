@@ -22,8 +22,6 @@ func (s *Server) GetThemes(c *fiber.Ctx) error {
 		return s.BadRequest(c, err)
 	}
 
-	// s.deps.TG.Notify("функция getTheme была вызвана")
-
 	resp, err := s.Deps.PG.GetThemes(req.Idx, req.ChapterID, req.Name)
 	if err != nil {
 		return s.InternalServerError(c, err)

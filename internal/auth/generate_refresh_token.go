@@ -1,15 +1,28 @@
 package auth
 
 import (
+	"os"
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
+	"github.com/joho/godotenv"
 )
 
-const (
-	SigningRefreshKey = "fj2kiuj219-2jgkJG(UJ!gJG209G1G)"
-	refreshTokenTTL   = 30 * 24 * time.Hour
-)
+var SigningRefreshKey string
+
+const refreshTokenTTL = 30 * 24 * time.Hour
+
+func init() {
+	err := godotenv.Load()
+	if err != nil {
+		panic("Error loading .env file")
+	}
+
+	SigningRefreshKey = os.Getenv("REFRESH_SIGNING_KEY")
+	if SigningRefreshKey == "" {
+		panic("REFRESH_SIGNING_KEY is not set in .env file")
+	}
+}
 
 func GenerateRefreshToken(studentID string) (string, error) {
 	claims := jwt.RegisteredClaims{
