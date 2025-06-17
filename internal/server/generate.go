@@ -27,6 +27,10 @@ func (s *Server) GenerateAvatar(c *fiber.Ctx) error {
 	return s.ResponseOK(c)
 }
 
+func (s *Server) GenerateSimpleAvatar(c *fiber.Ctx) error {
+	return s.ResponseOK(c)
+}
+
 type generateCareerRecommendationsRequest struct {
 	Questions map[string]string `json:"questions"`
 }

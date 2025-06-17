@@ -32,3 +32,9 @@ func (s *PictureService) GenerateAvatar(preferences []string, size int) ([]byte,
 	req.Header.Set("Content-Type", "application/json")
 	return resp, nil
 }
+
+// https://placewaifu.com/image/203
+
+func (s *PictureService) GenerateSimpleAvatar(number int) ([]byte, error) {
+	return nil, nil
+}

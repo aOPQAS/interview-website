@@ -5,10 +5,12 @@ import (
 	"time"
 
 	"github.com/BackendTigr/Backend2/internal/deps"
+	"github.com/BackendTigr/Backend2/pkg/log"
+	"go.uber.org/zap"
 )
 
 type ActivityService struct {
-	deps             *deps.Deps
+	deps             *deps.Deps // dependencies - зависимости
 	lastWeekendClaim map[string]time.Time
 	lastDayClaim     map[string]time.Time
 }
@@ -36,7 +38,7 @@ func (s *ActivityService) ClaimDailyReward(studentID string, amountExperience in
 
 	s.lastDayClaim[studentID] = now
 
-	fmt.Printf("%s got %d experience for Daily Reward\n", studentID, amountExperience)
+	fmt.Printf("%s got %d experience for Daily Reward\n", studentID, amountExperience) // todo
 
 	return nil
 }
@@ -55,24 +57,18 @@ func (s *ActivityService) ClaimWeekendReward(studentID string, amountExperience 
 		return fmt.Errorf("The reward for the day off has already been received")
 	}
 
-	s.lastWeekendClaim[studentID] = now
-	fmt.Printf("%s got %d experience for WeekendReward\n", studentID, amountExperience)
+	log.Info("WeekendReward", zap.String("info", fmt.Sprintf("%s got %d experience for WeekendReward\n", studentID, amountExperience)))
+	// prometheus
+	// grafana
 	return nil
 }
 
 func (s *ActivityService) ClaimReferallReward(studentID string, amountExperience int) error {
-	query := `
-		SELECT referall_link, referall_clicks
-		FROM student
-		WHERE id = $1
-	`
-	var referallLink string
-	var referallClicks int
-
-	err := s.deps.PG.GetSession().QueryRow(query, studentID).Scan(&referallLink, &referallClicks)
+	referallLink, referallClicks, err := s.deps.PG.GetReferallData(studentID)
 	if err != nil {
 		return err
 	}
+
 	if referallLink == "" {
 		return fmt.Errorf("student %s does not have a referral link", studentID)
 	}
@@ -80,7 +76,7 @@ func (s *ActivityService) ClaimReferallReward(studentID string, amountExperience
 	if referallClicks < 1 {
 		return fmt.Errorf("student %s has no referrals", studentID)
 	} else if referallClicks > 0 {
-		fmt.Printf("%s received %d experience for Referral Reward\n", studentID, amountExperience)
+		fmt.Printf("%s received %d experience for Referral Reward\n", studentID, amountExperience) // todo
 	}
 
 	return nil
