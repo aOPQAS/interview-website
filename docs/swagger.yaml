@@ -1,5 +1,40 @@
 basePath: /
 definitions:
+  models.Mentor:
+    properties:
+      company_name:
+        type: string
+      created_at:
+        type: number
+      description:
+        type: string
+      experience:
+        type: string
+      grade:
+        type: string
+      id:
+        type: string
+      image_url:
+        type: string
+      lastname:
+        type: string
+      name:
+        type: string
+      occupation:
+        type: string
+      price_for_service:
+        type: integer
+      services:
+        items:
+          type: string
+        type: array
+      skills:
+        items:
+          type: string
+        type: array
+      updated_at:
+        type: number
+    type: object
   models.Student:
     properties:
       created_at:
@@ -24,7 +59,28 @@ definitions:
       updated_at:
         type: number
     type: object
+  server.createMentorRequest:
+    properties:
+      id:
+        type: string
+      lastname:
+        type: string
+      name:
+        type: string
+    type: object
   server.createStudentRequest:
+    properties:
+      lastname:
+        type: string
+      name:
+        type: string
+    type: object
+  server.deleteMentorRequest:
+    properties:
+      id:
+        type: string
+    type: object
+  server.getMentorRequest:
     properties:
       lastname:
         type: string
@@ -40,6 +96,41 @@ definitions:
       name:
         type: string
     type: object
+  server.updateMentorRequest:
+    properties:
+      company_name:
+        type: string
+      created_at:
+        type: number
+      description:
+        type: string
+      experience:
+        type: string
+      grade:
+        type: string
+      id:
+        type: string
+      image_url:
+        type: string
+      lastname:
+        type: string
+      name:
+        type: string
+      occupation:
+        type: string
+      price_for_service:
+        type: integer
+      services:
+        items:
+          type: string
+        type: array
+      skills:
+        items:
+          type: string
+        type: array
+      updated_at:
+        type: number
+    type: object
 host: localhost:8080
 info:
   contact:
@@ -53,6 +144,92 @@ info:
   title: Fiber Example API
   version: "1.0"
 paths:
+  /api/mentor/create:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: created mentor ID
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/server.createMentorRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: response
+          schema:
+            $ref: '#/definitions/models.Mentor'
+      summary: Create Mentors
+      tags:
+      - mentors
+  /api/mentor/delete:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: deleted
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/server.deleteMentorRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: response
+          schema:
+            $ref: '#/definitions/models.Mentor'
+      summary: Delete Mentors
+      tags:
+      - mentors
+  /api/mentor/update:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Mentor data
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/server.updateMentorRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: response
+          schema:
+            $ref: '#/definitions/models.Mentor'
+      summary: Update Mentors
+      tags:
+      - mentors
+  /api/mentors:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: mentors filter
+        in: body
+        name: data
+        required: true
+        schema:
+          $ref: '#/definitions/server.getMentorRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: response
+          schema:
+            items:
+              $ref: '#/definitions/models.Mentor'
+            type: array
+      summary: Get Mentors
+      tags:
+      - mentors
   /api/students:
     post:
       consumes:
@@ -93,7 +270,7 @@ paths:
         "200":
           description: response
           schema:
-            type: string
+            $ref: '#/definitions/models.Student'
       summary: Create Student
       tags:
       - students

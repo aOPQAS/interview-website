@@ -83,17 +83,69 @@ func (s *ActivityService) ClaimReferallReward(studentID string, amountExperience
 }
 
 func (s *ActivityService) ClaimProjectReward(studentID string, amountExperience int) error {
+	completedProjectCount, err := s.deps.PG.GetProjectData(studentID)
+	if err != nil {
+		return err
+	}
+
+	if completedProjectCount < 1 {
+		return fmt.Errorf("student %s has not completed any projects", studentID)
+	} else if completedProjectCount > 0 {
+		fmt.Printf("%s received %d experience for Project Reward\n", studentID, amountExperience)
+	}
+
 	return nil
 }
 
 func (s *ActivityService) ClaimQuestReward(studentID string, amountExperience int) error {
+	checkQuest, completedQuestCount, err := s.deps.PG.GetQuestData(studentID)
+	if err != nil {
+		return err
+	}
+
+	if checkQuest == "" {
+		return fmt.Errorf("Student %s has not opened any quests yet", studentID)
+	}
+
+	if completedQuestCount < 1 {
+		return fmt.Errorf("student %s has not completed any quests", studentID)
+	} else if completedQuestCount > 0 {
+		fmt.Printf("%s received %d experience for Quest Reward\n", studentID, amountExperience)
+	}
+
 	return nil
 }
 
 func (s *ActivityService) ClaimQuizReward(studentID string, amountExperience int) error {
+	checkQuiz, CompletedQuizCount, err := s.deps.PG.GetQuizData(studentID)
+	if err != nil {
+		return err
+	}
+
+	if checkQuiz == "" {
+		return fmt.Errorf("Student %s has not opened any quizs yet", studentID)
+	}
+
+	if CompletedQuizCount < 1 {
+		return fmt.Errorf("student %s has not completed any quizs", studentID)
+	} else if CompletedQuizCount > 0 {
+		fmt.Printf("%s received %d experience for Quiz Reward\n", studentID, amountExperience)
+	}
+
 	return nil
 }
 
 func (s *ActivityService) ClaimTestReward(studentID string, amountExperience int) error {
+	completedTestCount, err := s.deps.PG.GetTestData(studentID)
+	if err != nil {
+		return err
+	}
+
+	if completedTestCount < 1 {
+		return fmt.Errorf("student %s has not completed any tests", studentID)
+	} else if completedTestCount > 0 {
+		fmt.Printf("%s received %d experience for Test Reward\n", studentID, amountExperience)
+	}
+
 	return nil
 }

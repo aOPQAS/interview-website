@@ -43,8 +43,6 @@ func RateLimitMiddleware() fiber.Handler {
 			client.Requests++
 		}
 
-		// удаляем старых пользователей
-
 		for key, data := range clients {
 			if now.Sub(data.LastSeen) > windowDuration {
 				delete(clients, key)

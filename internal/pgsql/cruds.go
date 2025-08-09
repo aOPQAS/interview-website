@@ -545,7 +545,7 @@ func (c *Client) GetStudentByEmail(email string) (*models.Student, error) {
 
 	_, err := stmt.Load(&student)
 	if err != nil {
-		return nil, fmt.Errorf("failed to get students: %w", err)
+		return nil, fmt.Errorf("failed to get students by email: %w", err)
 	}
 
 	return &student, nil

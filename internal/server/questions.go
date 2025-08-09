@@ -7,7 +7,7 @@ import "github.com/gofiber/fiber/v2"
 // @Accept json
 // @Produce json
 // @Param data body getQuestionRequest true "questions filter"
-// @Success 200 {array} models.Questions "response"
+// @Success 200 {array} models.Question "response"
 // @Router /api/questions [post]
 type getQuestionRequest struct {
 	Idx     string `json:"idx"`
@@ -35,7 +35,7 @@ func (s *Server) GetQuestions(c *fiber.Ctx) error {
 // @Accept json
 // @Produce json
 // @Param data body createQuestionRequest true "created questions ID"
-// @Success 200 {object} models.Questions "response"
+// @Success 200 {object} models.Question "response"
 // @Router /api/questions/create [post]
 type createQuestionRequest struct {
 	Idx         string `json:"idx"`
@@ -65,7 +65,7 @@ func (s *Server) CreateQuestion(c *fiber.Ctx) error {
 // @Accept json
 // @Produce json
 // @Param data body updateQuestionRequest true "question data"
-// @Success 200 {object} models.Questions "response"
+// @Success 200 {object} models.Question "response"
 // @Router /api/questions/update [post]
 type updateQuestionRequest struct {
 	ID          string `json:"id" db:"id"`
@@ -96,7 +96,7 @@ func (s *Server) UpdateQuestion(c *fiber.Ctx) error {
 // @Accept json
 // @Produce json
 // @Param data body deleteQuestionRequest true "deleted"
-// @Success 200 {object} models.Questions "response"
+// @Success 200 {object} models.Question "response"
 // @Router /api/questions/delete [post]
 type deleteQuestionRequest struct {
 	ID string `json:"id"`

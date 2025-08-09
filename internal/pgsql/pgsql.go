@@ -18,7 +18,6 @@ const (
 type Client struct {
 	conn *dbr.Connection
 }
-
 func NewClient(conn *dbr.Connection) *Client {
 	return &Client{conn: conn}
 }

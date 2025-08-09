@@ -11,7 +11,17 @@ create table if not exists student (
     personal_access_token text not null unique,
 
     referall_link text not null unique,
-    referall_clicks int not null default 0
+    referall_clicks int not null default 0,
+
+    completed_project_count int not null default 0,
+
+    check_quest text not null unique,
+    completed_quest_count int not null default 0,
+
+    completed_test_count int not null default 0,
+
+    check_quiz_count text not null unique,
+    completed_quiz_count int not null default 0,
 
     created_at numeric not null default extract(epoch from now()),
     updated_at numeric not null default extract(epoch from now())
@@ -80,6 +90,19 @@ create table if not exists student_activity (
     is_lvl_up boolean,
 
     created_at timestamp default now()
+)
+
+create table if not exists history (
+    id serial primary key,
+    chat_id int not null references chat (id),
+    sender text not null, -- отправитель сообщения
+    sent_at timestamp default now(),
+    message text not null,
+)
+
+create table if not exists chat (
+    id serial primary key,
+    members ARRAY::TEXT created_at timestamp default now()
 )
 
 create extension if not exists "uuid-ossp";

@@ -9,6 +9,7 @@ import (
 	"github.com/BackendTigr/Backend2/internal/pgsql"
 	"github.com/BackendTigr/Backend2/internal/server"
 	"github.com/BackendTigr/Backend2/internal/tgnotifier"
+	chat "github.com/BackendTigr/Backend2/internal/ws_chat"
 	"github.com/BackendTigr/Backend2/pkg/log"
 	"github.com/caarlos0/env/v8"
 	"github.com/joho/godotenv"
@@ -80,6 +81,12 @@ func main() {
 		PG: pg,
 		TG: notifier,
 	})
+
+	chat.SetupRoutes(s.App)
+
+	if err := s.App.Listen(":" + cfg.Server.Port); err != nil {
+		log.Fatal("failed to start server", zap.Error(err))
+	}
 
 	if err := s.App.Listen(":" + cfg.Server.Port); err != nil {
 		log.Fatal("failed to start server", zap.Error(err))

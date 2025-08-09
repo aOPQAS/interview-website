@@ -1,6 +1,9 @@
 package server
 
-import "github.com/gofiber/fiber/v2"
+import (
+	"github.com/BackendTigr/Backend2/pkg/models"
+	"github.com/gofiber/fiber/v2"
+)
 
 type getMentorRequest struct {
 	Name     string `json:"name"`
@@ -12,10 +15,11 @@ type getMentorRequest struct {
 // @Accept json
 // @Produce json
 // @Param data body getMentorRequest true "mentors filter"
-// @Success 200 {array} models.Mentors "response"
+// @Success 200 {array} models.Mentor "response"
 // @Router /api/mentors [post]
 func (s *Server) GetMentors(c *fiber.Ctx) error {
 	var req getMentorRequest
+	var resp []models.Mentor
 
 	if err := c.BodyParser(&req); err != nil {
 		return s.BadRequest(c, err)
@@ -39,7 +43,7 @@ type createMentorRequest struct {
 // @Accept json
 // @Produce json
 // @Param data body createMentorRequest true "created mentor ID"
-// @Success 200 {object} models.Mentors "response"
+// @Success 200 {object} models.Mentor "response"
 // @Router /api/mentor/create [post]
 func (s *Server) CreateMentor(c *fiber.Ctx) error {
 	var req createMentorRequest
@@ -81,7 +85,7 @@ type updateMentorRequest struct {
 // @Accept json
 // @Produce json
 // @Param data body updateMentorRequest true "Mentor data"
-// @Success 200 {object} models.Mentors "response"
+// @Success 200 {object} models.Mentor "response"
 // @Router /api/mentor/update [post]
 func (s *Server) UpdateMentor(c *fiber.Ctx) error {
 	var req updateMentorRequest
@@ -107,7 +111,7 @@ type deleteMentorRequest struct {
 // @Accept json
 // @Produce json
 // @Param data body deleteMentorRequest true "deleted"
-// @Success 200 {object} models.Mentors "response"
+// @Success 200 {object} models.Mentor "response"
 // @Router /api/mentor/delete [post]
 func (s *Server) DeleteMentor(c *fiber.Ctx) error {
 	var req deleteMentorRequest

@@ -7,7 +7,7 @@ import "github.com/gofiber/fiber/v2"
 // @Accept json
 // @Produce json
 // @Param data body getChapterRequest true "chapters filter"
-// @Success 200 {array} models.Chapters "response"
+// @Success 200 {array} models.Chapter "response"
 // @Router /api/chapters [post]
 type getChapterRequest struct {
 	Idx      string `json:"idx"`
@@ -35,7 +35,7 @@ func (s *Server) GetChapters(c *fiber.Ctx) error {
 // @Accept json
 // @Produce json
 // @Param data body createChapterRequest true "created chapter ID"
-// @Success 200 {object} models.Chapters "response"
+// @Success 200 {object} models.Chapter "response"
 // @Router /api/chapters/create [post]
 type createChapterRequest struct {
 	Idx         string `json:"idx"`
@@ -64,7 +64,7 @@ func (s *Server) CreateChapter(c *fiber.Ctx) error {
 // @Accept json
 // @Produce json
 // @Param data body updateChapterRequest true "Chapter data"
-// @Success 200 {object} models.Chapters "response"
+// @Success 200 {object} models.Chapter "response"
 // @Router /api/chapters/update [post]
 type updateChapterRequest struct {
 	ID          string `json:"id" db:"id"`
@@ -94,7 +94,7 @@ func (s *Server) UpdateChapter(c *fiber.Ctx) error {
 // @Accept json
 // @Produce json
 // @Param data body deleteChapterRequest true "deleted"
-// @Success 200 {object} models.Chapters "response"
+// @Success 200 {object} models.Chapter "response"
 // @Router /api/chapters/delete [post]
 type deleteChapterRequest struct {
 	ID string `json:"id"`
